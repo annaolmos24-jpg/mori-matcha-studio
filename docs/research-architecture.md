@@ -8,20 +8,23 @@ A static PWA on Netlify. It calls the two free public APIs straight from the bro
 
 ```
 Browser PWA (public/)                         static, cached by service worker
- ├─ Open-Meteo forecast  ──────────────────▶ api.open-meteo.com      (no key, CORS)
  ├─ Nager.Date holidays  ──────────────────▶ nagerholidays.com/api/v4 (no key, CORS)
  ├─ Supabase Auth (email, Google)  ────────▶ <project>.supabase.co   (publishable key)
+ ├─ Supabase sales_days table (RLS: super_admin only) ─▶ past sales for the score
+ ├─ content/events.json (static, in repo) ─▶ local events + points
  └─ /api/*  ── Netlify redirect ──▶ netlify/functions/
         ├─ agent-chat.mjs  ── verify super_admin ──▶ Claude Messages API  (ANTHROPIC_API_KEY)
         └─ approve.mjs     ── verify super_admin ──▶ GitHub Contents API  (GITHUB_TOKEN)
                                                      └─▶ commit to main ─▶ Netlify auto-deploy
 ```
 
-### Why the weather and holiday calls stay in the browser
+### Where each Cart Day Score input comes from
 
-- Neither API needs a key, and both allow cross-origin requests (Nager.Date says "Browser ready, CORS Enabled").
-- Open-Meteo's terms say limits are applied per IP and that apps on **Netlify** "might be rate-limited earlier than expected". Calling from Oriana's phone uses her IP, not a shared Netlify IP.
-- It works offline from the service-worker cache, and it costs no function time.
+Oriana chose past sales, local events and holidays, with no weather (see the Cart Day Score doc).
+
+- **Holidays:** Nager.Date v4, called from the browser. It needs no key and allows cross-origin requests ("Browser ready, CORS Enabled"). It is cached offline by the service worker.
+- **Local events:** `content/events.json` in the repo, served as a static file. Agents can propose edits through the Agent Console.
+- **Past sales:** a Supabase table (`sales_days`) with row-level security so only `super_admin` can read it. The browser queries it with the signed-in user's session. Sales numbers never go in the repo. How sales get into the table (CSV import or a POS connection) is an open question in the Cart Day Score doc.
 
 ## 2. File layout
 
@@ -37,7 +40,7 @@ public/
   manifest.webmanifest
   sw.js
   _headers                   # optional, or put headers in netlify.toml
-  js/ weather.js holidays.js score.js calendar.js agents.js auth.js
+  js/ sales.js events.js holidays.js score.js calendar.js agents.js auth.js
   css/ icons/
 netlify/functions/
   agent-chat.mjs
@@ -97,7 +100,7 @@ Public values (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`) are safe in the clien
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; connect-src 'self' https://api.open-meteo.com https://nagerholidays.com https://*.supabase.co; img-src 'self' data:; script-src 'self'; style-src 'self'; frame-ancestors 'none'; base-uri 'self'"
+    Content-Security-Policy = "default-src 'self'; connect-src 'self' https://nagerholidays.com https://*.supabase.co; img-src 'self' data:; script-src 'self'; style-src 'self'; frame-ancestors 'none'; base-uri 'self'"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
@@ -121,8 +124,8 @@ No secrets appear in this file. Claude and GitHub are called from functions, so 
 
 ## 6. Data flow for one week's plan
 
-1. The PWA opens. The service worker serves the shell. `weather.js` fetches Open-Meteo (or uses the cache), and `holidays.js` fetches Nager.Date v4 for this year and next.
-2. `score.js` computes the Cart Day Score for the next Wednesdays and Sundays (see the Cart Day Score research doc) and picks a post angle.
+1. The PWA opens. The service worker serves the shell. `holidays.js` fetches Nager.Date v4 for this year and next (or uses the cache), `events.js` loads `content/events.json`, and `sales.js` reads expected and typical sales from Supabase (signed-in super_admin only; signed-out users see the score without the sales part, labelled "estimate").
+2. `score.js` computes the Cart Day Score for the next Wednesdays and Sundays from sales, events and holidays (see the Cart Day Score research doc) and picks a post angle.
 3. The Content Calendar reads planned posts from repo files (for example `content/calendar.json`), served as static files.
 4. In the Agent Console, a super_admin chats. `agent-chat` returns proposed file changes as a diff. On **Approve**, `approve` writes them with the GitHub Contents API, then Netlify rebuilds from `main` and the calendar updates.
 
@@ -144,7 +147,6 @@ Each approved file is a separate commit. For multi-file changes in one commit, t
 - Netlify, Functions usage and billing: https://docs.netlify.com/build/functions/usage-and-billing/ (retrieved 2026-12-11)
 - Netlify, Environment variables overview: https://docs.netlify.com/build/environment-variables/overview/ (retrieved 2026-12-11)
 - Netlify, File-based configuration (netlify.toml): https://docs.netlify.com/build/configure-builds/file-based-configuration/ (retrieved 2026-12-11)
-- Open-Meteo Terms (per-IP limits, Netlify note): https://open-meteo.com/en/terms (retrieved 2026-12-11)
 - Nager.Date API page: https://date.nager.at/Api (retrieved 2026-12-11)
 - GitHub REST API, Repository contents: https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28 (retrieved 2026-12-11)
 - MDN, Progressive web apps: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps (retrieved 2026-12-11)

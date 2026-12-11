@@ -77,7 +77,8 @@ From MDN, *Offline and background operation*: the service worker runs separately
 
 - **Install event:** pre-cache the app shell: `/`, `/index.html`, `/calendar.html`, `/how-it-works.html`, `/offline.html`, CSS, JS, icons.
 - **Navigation requests:** network first, then cached page, then `/offline.html`.
-- **Open-Meteo and Nager.Date responses:** stale-while-revalidate. Show the cached forecast with a clear "Last updated 7:42am" label. The Cart Day Score research doc says 1 to 3 hours for weather and 7 days for holidays.
+- **Nager.Date responses and `content/events.json`:** stale-while-revalidate. Show the cached scores with a clear "Last updated 7:42am" label. Cache holidays for 7 days (Cart Day Score research doc).
+- **Sales from Supabase:** do not put them in the shared Cache Storage. If offline viewing of sales-based scores is wanted, keep only the computed scores, not raw sales numbers.
 - **Never cache** `/api/*` (the Agent Console functions) or Supabase auth calls. Those responses are private and must not be served from a shared cache.
 - **Versioned cache names** (`mori-shell-v3`), and delete old caches in `activate`, so a deploy does not leave stale files.
 - Background Sync and Periodic Background Sync exist but are not needed for v1 and have limited browser support.

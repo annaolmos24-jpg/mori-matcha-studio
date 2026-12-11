@@ -8,26 +8,28 @@ The bar: every build wave passes unit tests, a real-browser check at phone size 
 
 Run with `node --test tests/` (built into Node, no extra dependency) or plain `assert` scripts like the team's current example.
 
-**Cart Day Score** (`tests/score.test.js`). These vectors were computed with the team's v1 code on 2026-12-11 (see the Cart Day Score research doc):
+**Cart Day Score** (`tests/score.test.js`). The score now uses past sales, local events and holidays, with no weather. These vectors come from the v2 reference code, run with Node on 2026-12-11 (see the Cart Day Score research doc):
 
-| Input (tempMaxF, rain %, wind mph, holiday) | Expected |
+| expected sales, typical sales, event pts, holiday, long-weekend Sunday | Expected |
 |---|---|
-| 82, 10, 8, no | 94 |
-| 93, 60, 20, yes | 50 |
-| 100, 100, 40, no | 0 (lower clamp) |
-| 75, 0, 5, yes | 100 (upper clamp) |
-| 90, 0, 15, no | 100 (exactly at thresholds, no penalty) |
-| 91, 0, 16, no | 95 (one over each threshold) |
-| 88, 40, 12, no | 76 |
-| 95, 30, 18, no | 61 |
+| 400, 400, 0, no, no | 50 |
+| 520, 400, 0, no, no | 59 |
+| 300, 400, 0, no, no | 43 |
+| 460, 400, 15, no, no | 70 |
+| 380, 400, 0, no, yes | 54 |
+| 440, 400, 15, yes, yes | 78 (holiday wins over long weekend) |
+| 900, 400, 20, yes, no | 100 (upper clamp) |
+| 0, 400, -20, no, no | 0 (lower clamp) |
+| none, none, 15, no, no | 65 (cold start, "estimate") |
 
-If the v2 rules are approved, add: a thunderstorm `weather_code` of 95 in the window gives a score of 20 or less; a dry cart window on a stormy afternoon is not penalized; and a missing hourly value falls back to the daily value.
+Also test: event points summed and capped at ±20; `expected` excludes past event and holiday days; fewer than 4 same-weekday days of history gives cold-start mode.
 
 **Parsing tests with saved fixtures** (no network in CI):
 
-- Open-Meteo: a saved JSON response for Parkland. Check that dates map to Wednesdays and Sundays in `America/New_York`, that `daily_units` reflect the requested Fahrenheit and mph units (assert on the fixture's actual strings), and that an error body `{"error": true, "reason": ...}` shows a friendly message.
+- Sales: a fake `sales_days` fixture (never real numbers in the repo). Check the 8-day average, the 12-week median, and that a signed-out user gets no sales data (an RLS test against a Supabase test project).
+- Events: a sample `content/events.json` with invalid points, duplicate dates and a bad date string, all handled gracefully.
 - Nager.Date v4: a saved `Holidays/US/2027` response. Check filtering by `nationalHoliday` or `US-FL`, and that a Monday holiday marks the Sunday before it as a long weekend.
-- DST: scores for 2027-03-14 and 2027-11-07 (both Sunday cart days) use the right local hours.
+- Dates: cart days are computed in `America/New_York`, including around the DST changes on 2027-03-14 and 2027-11-07 (both Sundays).
 
 **Function guard tests** (`tests/guard.test.js`), with a mocked Supabase client:
 
@@ -45,9 +47,9 @@ The team's QA notes say to use Chrome DevTools (Application tab) and a phone vie
 4. **Service worker:** `navigator.serviceWorker.ready` resolves, and Cache Storage contains no `/api/*` entries.
 5. **Auth gate:** signed out, `/agents.html` shows the sign-in prompt and makes **no** request to `/api/agent-chat`.
 6. **Approve flow:** stub `/api/agent-chat` to return a known proposal. Check the diff renders, Approve calls `/api/approve` once, the button is disabled while pending, and success shows commit links. Run an error variant with a 409.
-7. **Real APIs smoke test** (manual or nightly, not every CI run): one live Open-Meteo call and one Nager.Date v4 call, to catch upstream changes such as the v3 sunset.
+7. **Real APIs smoke test** (manual or nightly, not every CI run): one live Nager.Date v4 call, to catch upstream changes such as the v3 sunset.
 
-Manual device checks before each deploy: iPhone Safari, Share then Add to Home Screen, the app launches standalone, and airplane mode still shows the last forecast. Also check Android Chrome install.
+Manual device checks before each deploy: iPhone Safari, Share then Add to Home Screen, the app launches standalone, and airplane mode still shows the last scores. Also check Android Chrome install.
 
 ## 3. Accessibility (WCAG 2.2 AA)
 
@@ -72,7 +74,7 @@ This matches the visual-identity rule "avoid light text on Kyoto or Tokyo". It a
 ### Checklist
 
 - **Target size:** WCAG 2.2 SC 2.5.8 requires targets of at least **24×24 CSS px** (or enough spacing). The team standard is stricter, 44×44 pt from Apple's HIG. Use 44.
-- **Score is not color-only:** each Cart Day Score shows the number and a word ("Great", "Okay", "Rain check") as well as a color.
+- **Score is not color-only:** each Cart Day Score shows the number and a word ("Big day", "Good day", "Normal day", "Slow day") as well as a color.
 - **Keyboard:** everything works with Tab, Enter and Space. Focus is visible. The diff view and the Approve button can be reached in a logical order. Approve has an accessible name that says what it does ("Approve and commit 2 files").
 - **Live updates:** chat replies and "Committed" results are announced through an `aria-live="polite"` region.
 - **Diffs:** do not rely on red and green alone. Use `+` and `-` markers and the words "added" and "removed".
@@ -84,7 +86,6 @@ This matches the visual-identity rule "avoid light text on Kyoto or Tokyo". It a
 
 - MDN, Making PWAs installable: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable (retrieved 2026-12-11)
 - MDN, Offline and background operation: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation (retrieved 2026-12-11)
-- Open-Meteo API docs (error format, units, timezone and DST behavior): https://open-meteo.com/en/docs (retrieved 2026-12-11)
 - Nager.Date API page and README: https://date.nager.at/Api and https://github.com/nager/Nager.Date (retrieved 2026-12-11)
 - GitHub REST API, Repository contents (409 conflict, serial writes): https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28 (retrieved 2026-12-11)
 - Netlify, Get started with functions (local testing with the CLI): https://docs.netlify.com/build/functions/get-started/ (retrieved 2026-12-11)
