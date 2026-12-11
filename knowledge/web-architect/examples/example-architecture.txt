@@ -1,0 +1,7 @@
+Browser PWA (public/)
+  ├─ Open-Meteo  (forecast, no key)
+  ├─ Nager.Date  (holidays, no key)
+  ├─ Supabase Auth (login, profiles.role)
+  └─ /.netlify/functions/
+        ├─ agent-chat   -> Claude API   (ANTHROPIC_API_KEY)
+        └─ approve      -> GitHub API   (GITHUB_TOKEN) -> Netlify redeploy
