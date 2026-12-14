@@ -1,0 +1,15 @@
+{
+  "name": "mori-matcha-social-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Mori Matcha Social Studio PWA and Netlify Functions",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.{js,mjs}\""
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

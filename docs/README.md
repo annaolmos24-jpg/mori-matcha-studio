@@ -12,3 +12,6 @@ Each file cites its sources with links and retrieval dates and ends with open qu
 - [research-architecture.md](research-architecture.md): file layout, data flow, Netlify Functions, environment variables, netlify.toml, and the GitHub Contents API
 - [research-agent-console.md](research-agent-console.md): Agent Console flow, Claude Messages API, Approve to commit, and its threat model and controls
 - [research-testing-accessibility.md](research-testing-accessibility.md): unit and browser tests, PWA and Approve flow checks, and WCAG 2.2 AA with brand palette contrast
+
+## Build docs
+- [supabase-auth-setup.md](supabase-auth-setup.md): exact Supabase, Google Cloud and Netlify steps for email and Google sign-in, profiles roles, and making yourself super_admin (2026-12-14)

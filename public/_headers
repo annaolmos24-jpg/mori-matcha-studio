@@ -1,0 +1,15 @@
+# Security headers (Netlify). Owner: netlify-engineer (Remy); first pass by Sol.
+# script-src 'self' works because supabase-js is vendored in /js/vendor/.
+# connect-src allows the Supabase project API (auth + profiles). If a Supabase
+# custom domain is added later, list it here too. Google sign-in is a full-page
+# redirect, so it needs no CSP entry.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/agents.html
+  Cache-Control: no-store
+/login.html
+  Cache-Control: no-store

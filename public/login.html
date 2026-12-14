@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4730EF">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Sign in | Mori Matcha Studio</title>
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+  <main class="auth-card">
+    <p class="brand">Mori Matcha Studio</p>
+
+    <!-- Live region for every success and error message on this page -->
+    <p id="message" class="message" role="status" aria-live="polite" aria-atomic="true"></p>
+
+    <section id="signin-panel" aria-labelledby="signin-title">
+      <h1 id="signin-title">Welcome back</h1>
+      <form id="signin-form" novalidate>
+        <label for="signin-email">Email</label>
+        <input id="signin-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+
+        <label for="signin-password">Password</label>
+        <input id="signin-password" name="password" type="password" autocomplete="current-password" minlength="8" required aria-describedby="password-hint">
+        <p id="password-hint" class="hint" hidden>At least 8 characters.</p>
+
+        <button id="signin-submit" class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+
+      <button id="mode-toggle" class="btn btn-link" type="button" aria-controls="signin-form">New here? Create an account</button>
+
+      <p class="divider"><span>or</span></p>
+
+      <button id="google-button" class="btn btn-google" type="button">Continue with Google</button>
+
+      <button id="forgot-toggle" class="btn btn-link" type="button" aria-controls="reset-panel" aria-expanded="false">Forgot your password?</button>
+    </section>
+
+    <section id="reset-panel" aria-labelledby="reset-title" hidden>
+      <h2 id="reset-title">Reset your password</h2>
+      <p class="hint">We'll email you a link to pick a new one.</p>
+      <form id="reset-form" novalidate>
+        <label for="reset-email">Email</label>
+        <input id="reset-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+        <button class="btn btn-primary" type="submit">Send reset link</button>
+      </form>
+      <button id="reset-back" class="btn btn-link" type="button">Back to sign in</button>
+    </section>
+
+    <section id="newpw-panel" aria-labelledby="newpw-title" hidden>
+      <h1 id="newpw-title">Choose a new password</h1>
+      <form id="newpw-form" novalidate>
+        <label for="newpw">New password</label>
+        <input id="newpw" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="newpw-hint">
+        <p id="newpw-hint" class="hint">At least 8 characters.</p>
+
+        <label for="newpw-confirm">Type it again</label>
+        <input id="newpw-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" required>
+
+        <button class="btn btn-primary" type="submit">Save new password</button>
+      </form>
+    </section>
+
+    <noscript><p class="message is-error">Sign-in needs JavaScript turned on.</p></noscript>
+  </main>
+
+  <script src="/js/vendor/supabase.js"></script>
+  <script src="/js/supabase-config.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

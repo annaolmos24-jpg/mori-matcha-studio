@@ -1,0 +1,11 @@
+# No secrets or env vars here: this file is public, and Netlify Functions
+# cannot read variables set in netlify.toml anyway. Set SUPABASE_URL and
+# SUPABASE_PUBLISHABLE_KEY in the Netlify UI (see docs/supabase-auth-setup.md).
+# Security headers live in public/_headers (owned by netlify-engineer).
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[dev]
+  publish = "public"

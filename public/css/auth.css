@@ -1,0 +1,155 @@
+/* Login and gated pages. Mobile first. Colors from the visual-identity skill. */
+:root {
+  --osaka: #4730EF;    /* primary buttons, headlines */
+  --kyoto: #BCE56C;    /* matcha highlight */
+  --hokkaido: #221D5E; /* body text */
+  --tokyo: #65B8EA;    /* secondary accent */
+  --white: #FFFFFF;
+  --error: #B3261E;
+  --radius: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--hokkaido);
+  background: var(--white);
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.brand {
+  margin: 0 0 1rem;
+  font-weight: 700;
+  color: var(--osaka);
+  letter-spacing: 0.02em;
+}
+
+h1, h2 {
+  margin: 0 0 1rem;
+  line-height: 1.2;
+  color: var(--hokkaido);
+}
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.35rem; }
+
+label {
+  display: block;
+  margin: 1rem 0 0.35rem;
+  font-weight: 600;
+}
+
+input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  color: var(--hokkaido);
+  background: var(--white);
+  border: 2px solid var(--hokkaido);
+  border-radius: 10px;
+}
+
+.hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: 0.65rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-primary { background: var(--osaka); color: var(--white); }
+.btn-primary:hover:not(:disabled) { background: var(--hokkaido); }
+
+.btn-google {
+  background: var(--white);
+  color: var(--hokkaido);
+  border-color: var(--hokkaido);
+}
+
+.btn-link {
+  background: none;
+  color: var(--osaka);
+  text-decoration: underline;
+  width: auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Visible focus for keyboard users on every control */
+input:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--osaka);
+  outline-offset: 2px;
+}
+.btn-primary:focus-visible { outline-color: var(--hokkaido); }
+/* Headings focused by script (tabindex="-1") are not controls: no box. */
+[tabindex="-1"]:focus { outline: none; }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.9rem;
+}
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--hokkaido);
+}
+
+.message {
+  margin: 0 0 1rem;
+  min-height: 1.5em;
+  font-weight: 600;
+}
+.message:empty { min-height: 0; margin: 0; }
+.message.is-error { color: var(--error); }
+.message.is-ok { color: var(--hokkaido); background: var(--kyoto); padding: 0.6rem 0.8rem; border-radius: 10px; }
+
+/* Gated pages */
+.panel {
+  padding: 1.25rem;
+  border: 2px solid var(--hokkaido);
+  border-radius: var(--radius);
+}
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--kyoto);
+  color: var(--hokkaido);
+  font-weight: 700;
+}
+dl { margin: 0 0 1rem; }
+dt { font-weight: 600; margin-top: 0.5rem; }
+dd { margin: 0; overflow-wrap: anywhere; }
+
+[hidden] { display: none !important; }
+
+@media (min-width: 640px) {
+  body { padding-top: 4rem; }
+}
