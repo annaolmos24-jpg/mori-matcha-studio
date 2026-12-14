@@ -24,7 +24,7 @@ Oriana chose past sales, local events and holidays, with no weather (see the Car
 
 - **Holidays:** Nager.Date v4, called from the browser. It needs no key and allows cross-origin requests ("Browser ready, CORS Enabled"). It is cached offline by the service worker.
 - **Local events:** `content/events.json` in the repo, served as a static file. Agents can propose edits through the Agent Console.
-- **Past sales:** a Supabase table (`sales_days`) with row-level security so only `super_admin` can read it. The browser queries it with the signed-in user's session. Sales numbers never go in the repo. How sales get into the table (CSV import or a POS connection) is an open question in the Cart Day Score doc.
+- **Past sales:** a Supabase table (`sales_days`) with row-level security so only `super_admin` can read it. The browser queries it with the signed-in user's session. Sales numbers never go in the repo. Sales arrive through a CSV upload (date, total_sales, orders) by a super_admin, as decided on 2026-12-14 in the Cart Day Score doc.
 
 ## 2. File layout
 
