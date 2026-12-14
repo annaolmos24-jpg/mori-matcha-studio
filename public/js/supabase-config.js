@@ -8,6 +8,6 @@
 // NEVER put the secret key (sb_secret_...) or the legacy service_role key in
 // this file or anywhere under public/. Those bypass row level security.
 window.MORI_SUPABASE = {
-  url: 'https://YOUR-PROJECT-REF.supabase.co',
-  publishableKey: 'sb_publishable_REPLACE_ME',
+  url: 'https://najwkvycvhavslfhllir.supabase.co',
+  publishableKey: 'sb_publishable_iDHGE2sPJa6GS0BVLSLtaQ_JbAVbxc8',
 };
