@@ -1,9 +1,17 @@
-# Open-Meteo, Nager.Date, and Cart Day Score
+# Nager.Date, sales, events, and Cart Day Score
 
 ## Sources
-- https://open-meteo.com/en/docs (retrieved 2026-12-10)
-- https://date.nager.at/Api (retrieved 2026-12-10)
-- https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps (retrieved 2026-12-10)
+- https://date.nager.at/Api (redirects to https://nagerholidays.com/api, retrieved 2026-12-11)
+- https://github.com/nager/Nager.Date (v3 end of life 2027-01-31, v4 fields, retrieved 2026-12-11)
+- docs/research-cart-day-score.md (decisions 2026-12-14)
 
 ## Notes
-Open-Meteo: GET https://api.open-meteo.com/v1/forecast?latitude=26.31&longitude=-80.24&daily=temperature_2m_max,precipitation_probability_max,wind_speed_10m_max,uv_index_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America/New_York. Nager.Date: GET https://date.nager.at/api/v3/PublicHolidays/2027/US. Cart Day Score: start 100, minus 0.6 x rain %, minus 3 per degree over 90F, minus 2 per mph over 15, plus 5 on a holiday weekend, clamp 0 to 100.
+No weather. Open-Meteo is not used (Oriana's decision, 2026-12-14).
+
+Holidays: GET https://nagerholidays.com/api/v4/Holidays/US/{year}. Do not use the old v3 URL (date.nager.at/api/v3/PublicHolidays), which loses support on 2027-01-31. Count a day if holidayTypes includes "Public" and (nationalHoliday is true or subdivisionCodes includes "US-FL"). Fetch this year and next. Cache 7 days.
+
+Events: content/events.json in the repo, [{ date, name, points }] with points -20 to +20.
+
+Sales: Supabase table sales_days (RLS, super_admin only). Never put sales numbers in the repo, because the repo is public. Oriana imports a CSV (date, total_sales, orders) from her point of sale or a spreadsheet.
+
+Cart Day Score v2: start 50. Add 30 x clamp((expected - typical) / typical, -1, 1), where expected = average of the last 8 same-weekday cart days without an event or holiday, and typical = median of the last 24 cart days. Add event points capped at +-20. Add 10 for a public holiday, or 5 for the Sunday before a Monday holiday. Clamp 0 to 100. With fewer than 4 same-weekday days of history, skip the sales part and label the score "estimate". Labels: 75+ Big day, 55-74 Good day, 40-54 Normal day, below 40 Slow day. Code: examples/cartDayScore.js.

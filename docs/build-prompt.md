@@ -3,7 +3,7 @@
 Build the Mori Matcha Social Studio. Plan in waves and run independent experts in parallel.
 
 Deliver:
-1. The Social Studio screens as an installable PWA with an offline fallback: This Week (Cart Day Scores from Open-Meteo for Parkland, FL plus Nager.Date holidays and a suggested post angle) and Content Calendar.
+1. The Social Studio screens as an installable PWA with an offline fallback: This Week (Cart Day Scores from past sales, local events, and Nager.Date v4 holidays, with a suggested post angle; see docs/research-cart-day-score.md) and Content Calendar.
 2. An Agents page (Agent Console) with chat and diff based Approve to commit.
 3. How it works and Resources pages.
 

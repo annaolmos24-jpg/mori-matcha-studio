@@ -1,6 +1,6 @@
 ---
 name: web-architect
-description: Designs the Mori Matcha Social Studio app: architecture, file layout, data flow between Open-Meteo, Nager.Date, Supabase, Netlify Functions, Claude, and GitHub. Use before any build and for big technical decisions.
+description: Designs the Mori Matcha Social Studio app: architecture, file layout, data flow between Nager.Date, Supabase (auth and sales), Netlify Functions, Claude, and GitHub. Use before any build and for big technical decisions.
 model: opus
 tools: Read, Write, Edit, Glob, Grep, WebFetch
 skills: [pwa-build, secure-by-design, agent-handoff]

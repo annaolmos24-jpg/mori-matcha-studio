@@ -1,6 +1,6 @@
 # Research: Cart Day Score logic
 
-Owner: web-developer (Kai) and analytics-manager (Quinn), reviewed by qa-engineer (Hugo). Research date: 2026-12-11. Revised 2026-12-11: Oriana chose **past sales, local events and holidays** as the inputs and **dropped weather**.
+Owner: web-developer (Kai) and analytics-manager (Quinn), reviewed by qa-engineer (Hugo). Research date: 2026-12-11. Revised 2026-12-11: Oriana chose **past sales, local events and holidays** as the inputs and **dropped weather**. Decisions recorded 2026-12-14 (see the Decisions section).
 
 The Cart Day Score is a 0 to 100 number for each upcoming cart day (Wednesday 8am to 12pm, Sunday 8am to 10am) in Parkland, FL. It answers one question: **how strong is this cart day likely to be compared with a normal one?** It drives the suggested post angle and how hard the team promotes that day on Instagram.
 
@@ -60,11 +60,11 @@ The events list is a small file the content coordinator (Cami) and Oriana mainta
 **Expected sales for an upcoming day:**
 
 - `expected` = the average of the last 8 cart days on the same weekday, **excluding** days that had an event or holiday, so those are not counted twice.
-- `typical` = the median of all cart days (both weekdays) in the last 12 weeks.
+- `typical` = the median of the last 24 cart days (both weekdays), which is about 12 weeks.
 - Once there is a year of history, `expected` can use the same week last year instead.
 - **Cold start:** with fewer than 4 same-weekday days of history, the sales part is 0 and the score is labelled "estimate".
 
-**Privacy:** sales numbers are private business data. They should **not** go in the GitHub repo, especially if it is or becomes public. Store them in a Supabase table that only `super_admin` can read, protected by row-level security. The browser only receives the computed `expected` and `typical` numbers.
+**Privacy:** sales numbers are private business data. The GitHub repo is **public** (checked 2026-12-14), so sales must **never** go in it. Store them in a Supabase table that only `super_admin` can read, protected by row-level security. The browser only receives the computed `expected` and `typical` numbers.
 
 ## 5. Proposed formula (v2)
 
@@ -105,6 +105,7 @@ Test vectors (output of the code above):
 | 900 | 400 | 20 | yes | no | 100 (upper clamp) |
 | 0 | 400 | -20 | no | no | 0 (lower clamp) |
 | none | none | 15 | no | no | 65 (cold start, "estimate") |
+| none | none | 35 | no | no | 70 (events capped at +20) |
 
 ### Labels and post angles (for copywriter and content-coordinator)
 
@@ -119,7 +120,7 @@ Holidays add their own angle ("holiday special"), and events add theirs (for exa
 
 ## 6. What this replaces
 
-The earlier v1 formula used rain probability, heat over 90°F and wind over 15 mph from Open-Meteo, plus a +5 holiday bonus. It is still in `knowledge/web-developer/examples/cartDayScore.js` and its test, and in the pwa-build skill and `docs/project-idea.md`. Those need updating to match this decision (see Open questions).
+The earlier v1 formula used rain probability, heat over 90°F and wind over 15 mph from Open-Meteo, plus a +5 holiday bonus. On 2026-12-14 every team file was switched to v2 and to the Nager.Date v4 URL: `docs/project-idea.md`, `docs/build-prompt.md`, `docs/step10-interview-prompts.md`, the `pwa-build` and `content-calendar` skills, the web-developer, web-architect, netlify-engineer and content-coordinator agents, and the knowledge files listed in the Decisions section.
 
 ## Sources
 
@@ -127,11 +128,18 @@ The earlier v1 formula used rain probability, heat over 90°F and wind over 15 m
 - Nager.Date project README (v3 end of life, v4 fields, subdivisions, tentative dates): https://github.com/nager/Nager.Date (retrieved 2026-12-11)
 - Team knowledge: `knowledge/content-coordinator/docs/calendar-anchors.md` (cart hours, Farmers' Market Sundays), `knowledge/web-developer/examples/cartDayScore.js` (v1 formula), `knowledge/analytics-manager/docs/metric-definitions.md` (read 2026-12-11)
 
-## Open questions
+## Decisions (2026-12-14)
 
-1. **Where do sales come from?** Square, Toast, Clover, a spreadsheet, or something else? Can you export past cart days as CSV? A direct POS connection would need an API key stored in Netlify.
-2. **How much history exists?** If it is less than about 8 weeks, the score will be "estimate" mode (events and holidays only) for a while.
-3. **Weights:** do you approve ±30 for sales, ±20 for events and +10/+5 for holidays, with 50 as a normal day?
-4. **Event points:** who sets them, you or Cami? Is the Farmers' Market worth +15?
-5. **Is the repo public or private?** Either way, the recommendation is to keep sales in Supabase, but confirm nothing sales-related should ever be committed.
-6. **Update the other files?** `docs/project-idea.md`, `.claude/skills/pwa-build/SKILL.md` and `knowledge/web-developer/`, `knowledge/qa-engineer/` still describe the weather formula. Should agent-builder update them, and move everything to the Nager.Date v4 address at the same time?
+Oriana asked the team to settle the open questions. These are the defaults the build will use. Each can be changed later without redesign.
+
+1. **Where sales come from: a CSV import that works with any point of sale.** One row per cart day: `date`, `total_sales`, `orders` (template: `knowledge/analytics-manager/examples/sales-import-template.csv`). Square, Toast, Clover or a spreadsheet can all produce this, so the app does not depend on one vendor and needs no POS API key. A super_admin uploads it in the app, and rows go into the Supabase `sales_days` table (`knowledge/supabase-auth-engineer/examples/sales_days.sql`). A direct POS connection can come later.
+2. **How much history: it doesn't block launch.** The score works on day one in "estimate" mode, using events and holidays only. Sales switch on by themselves once there are 4 same-weekday cart days. Importing any past cart days Oriana has makes the score useful sooner.
+3. **Weights: approved as proposed.** Base 50, sales ±30, events ±20, holiday +10, long-weekend Sunday +5. They sit in one `WEIGHTS` object in `knowledge/web-developer/examples/cartDayScore.js`, so they are a one-line change. Quinn compares scores with actual sales after 8 weeks of history and suggests tuning.
+4. **Event points: Cami proposes, Oriana approves.** Events live in `content/events.json` (example: `knowledge/content-coordinator/examples/events.json`). Changes go through the Agent Console's Approve step like any other file. Farmers' Market Sundays are +15.
+5. **Repo visibility: public.** Sales stay in Supabase behind row-level security. Event names and points in the repo are fine to be public.
+6. **Other files: updated.** All team docs, skills, agents and knowledge now describe v2 and use the Nager.Date v4 URL. The reference code and QA test (`knowledge/qa-engineer/examples/cartDayScore.test.js`) pass with Node, including the baseline, cold-start and label logic.
+
+## Still for Oriana (not blocking)
+
+- Export past cart days from your point of sale or spreadsheet when convenient, in the template format above.
+- If any of the example events in `events.json` are wrong for your calendar (Valentine's pop-up, spring break week), tell Cami.

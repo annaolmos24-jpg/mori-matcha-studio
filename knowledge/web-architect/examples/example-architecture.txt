@@ -1,7 +1,9 @@
 Browser PWA (public/)
-  ├─ Open-Meteo  (forecast, no key)
-  ├─ Nager.Date  (holidays, no key)
+  ├─ Nager.Date v4  (holidays, no key, nagerholidays.com)
+  ├─ content/events.json  (local events + points, static)
   ├─ Supabase Auth (login, profiles.role)
+  ├─ Supabase sales_days  (past sales, RLS super_admin only)
   └─ /.netlify/functions/
         ├─ agent-chat   -> Claude API   (ANTHROPIC_API_KEY)
         └─ approve      -> GitHub API   (GITHUB_TOKEN) -> Netlify redeploy
+No weather API (decided 2026-12-14).

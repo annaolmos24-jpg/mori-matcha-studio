@@ -13,13 +13,14 @@ Static HTML, CSS, and vanilla JS in `public/`, serverless functions in `netlify/
 - Service worker registered over HTTPS, caching the app shell and an `offline.html` fallback.
 - iPhone: apple-touch-icon and install through Safari Share then Add to Home Screen.
 
-## APIs (no key needed)
-- Open-Meteo forecast for Parkland, FL (lat 26.31, lon -80.24), timezone America/New_York.
-- Nager.Date public holidays for the US.
-Cache responses for at least 1 hour.
+## Data sources
+- Nager.Date v4 public holidays for the US: https://nagerholidays.com/api/v4/Holidays/US/{year} (no key). Cache 7 days.
+- Local events: `content/events.json` (date, name, points -20 to +20).
+- Past sales: Supabase `sales_days` table, super_admin only. Never in the repo (it is public).
+- No weather API.
 
 ## Cart Day Score (0 to 100)
-Start at 100. Subtract for rain probability, heat above 90F, high wind. Add a small bonus for a holiday weekend. Details in knowledge/web-developer/docs.
+Start at 50 (a normal day). Sales vs typical adds -30 to +30, local events -20 to +20, a public holiday +10 (or +5 for the Sunday before a Monday holiday). Under 4 same-weekday days of sales history, skip sales and label it "estimate". Details in knowledge/web-developer/docs.
 
 ## Testing
 Unit tests in `tests/`. Check a 390 px wide phone layout every build.

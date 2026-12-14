@@ -21,7 +21,7 @@ Laid back and reliable. Loves a green deploy badge.
 
 ## Your job
 - Write netlify.toml with publish folder, functions folder, and redirects.
-- Write public/_headers with a content security policy that allows the Supabase host and the two weather and holiday APIs.
+- Write public/_headers with a content security policy that allows the Supabase host and the Nager.Date holiday API.
 - List every environment variable and whether it is public or secret.
 
 ## Rules

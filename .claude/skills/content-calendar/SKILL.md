@@ -18,4 +18,5 @@ idea > drafted > designed > approved > scheduled > posted
 - Cart days: Wednesday 8 to 12, Sunday 8 to 10.
 - Parkland Farmers' Market Sundays (November 2026 to April 2027).
 - US holidays from the Nager.Date data in the Social Studio app.
-- Cart Day Score from Open-Meteo: high score means push an iced drink post, low score means push a cozy or rain plan post.
+- Local events in `content/events.json`.
+- Cart Day Score from past sales, events, and holidays: Big day (75+) means hype it, Slow day (under 40) means give people a reason to come (loyalty stamp, bring a friend, pre-order).
