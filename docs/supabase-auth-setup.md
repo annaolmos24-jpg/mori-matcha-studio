@@ -1,6 +1,6 @@
 # Supabase Auth setup (email + Google) for the Social Studio
 
-Owner: supabase-auth-engineer (Sol). Reviewed by security-engineer (Vera) and qa-engineer (Hugo). Date: 2026-12-14.
+Owner: supabase-auth-engineer (Sol). Security and QA checks were run by the orchestrator in one session, not as separate security-engineer and qa-engineer runs; an independent review is still due before sign-in goes live. Date: 2026-12-14.
 
 Follow these steps in order. Wherever you see `<site>` use your Netlify site name (for example `https://<site>.netlify.app`), and `<project-ref>` is the ID in your Supabase project URL. **Never paste real keys, emails or project refs into a file you commit, except `public/js/supabase-config.js`, which only takes the two public values.** The repo is public.
 
@@ -106,10 +106,14 @@ What the code expects:
 
 Not from the guides above (Sol's notes, please double check in the dashboard): the minimum password length setting (A4), the exact dashboard menu names, which can move, and the email sending limits in open question 2.
 
-## Open questions
+## Decisions (2026-12-14, Oriana)
 
-1. **Netlify site name / custom domain:** which URL is final? Site URL, Redirect URLs and Google origins all need it.
-2. **Email sending:** Supabase's built-in email sender is meant for testing and has low sending limits. Set up custom SMTP (Authentication > Emails) before inviting anyone else?
-3. **Google audience:** keep the Google app in **Testing** with only your account as a test user (simplest, nobody else can use Google sign-in), or publish it?
-4. **Who can sign up?** Anyone can create a `user` account today. They see nothing sensitive, but do you want to turn off new sign-ups after your account exists (Authentication > Sign In / Providers > "Allow new users to sign up")?
-5. **Custom auth domain** (for example `auth.<your-domain>`) so Google shows your name instead of `<project-ref>.supabase.co`? It is a paid Supabase add-on.
+1. **Supabase project:** Mori Matcha has its own project, `mori-matcha-studio` (us-east-1, free plan), separate from the project that hosts other apps. Migration 001 is applied there. Its URL and publishable key are in `public/js/supabase-config.js`.
+2. **Email sending:** use Supabase's built-in sender while Oriana is the only user. Set up custom SMTP (Authentication > Emails) **before** inviting anyone else.
+3. **Google audience:** keep the Google app in **Testing**, with Oriana's Google account as the only test user. Do not publish it.
+4. **New sign-ups:** once Oriana's account exists and is promoted to super_admin (step F), turn off **Allow new users to sign up** (Authentication > Sign In / Providers). To add someone later, turn it back on briefly or invite them from Authentication > Users.
+
+## Still open
+
+1. **Netlify site name or custom domain:** needed for the Site URL, Redirect URLs, Google origins and `<site>` throughout this page.
+2. **Custom auth domain** (paid Supabase add-on) so Google's consent screen shows the brand: not needed while Google stays in Testing.
