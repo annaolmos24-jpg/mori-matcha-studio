@@ -2,15 +2,6 @@
    Brand colors from the visual-identity skill, plus cream paper, matcha and a pink accent.
    Fonts are self-hosted (see /fonts/README.md). No inline styles: CSP is style-src 'self'. */
 
-@font-face { font-family: "Bagel Fat One"; src: url("/fonts/bagel-fat-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Caveat Brush"; src: url("/fonts/caveat-brush-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Courier Prime"; src: url("/fonts/courier-prime-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Courier Prime"; src: url("/fonts/courier-prime-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-
 :root {
   --osaka: #4730EF;      /* cobalt */
   --kyoto: #BCE56C;      /* bright matcha */

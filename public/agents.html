@@ -3,44 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#4730EF">
+  <meta name="theme-color" content="#F4ECDF">
   <meta name="robots" content="noindex">
   <title>Agents | Mori Matcha Studio</title>
-  <link rel="stylesheet" href="/css/auth.css">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/agents.css">
 </head>
 <body>
-  <main class="auth-card">
-    <p class="brand">Mori Matcha Studio</p>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mori">mori</span> <span class="brand-sub">studio</span></a>
+    <div class="who" id="who" hidden>
+      <span id="console-email" class="who-email"></span>
+      <span id="console-role" class="badge"></span>
+      <button class="btn btn-small js-signout" type="button">Sign out</button>
+    </div>
+  </header>
 
-    <p id="status" class="message" role="status" aria-live="polite" aria-atomic="true">Checking your access...</p>
+  <p id="status" class="message" role="status" aria-live="polite" aria-atomic="true">Checking your access...</p>
 
-    <!-- Signed in, but not a super_admin -->
-    <section id="no-access" class="panel" aria-labelledby="no-access-title" hidden>
-      <h1 id="no-access-title" tabindex="-1">You don't have access</h1>
-      <p>The Agents page is only for the Studio admin. If you should have access, ask the Studio owner to turn it on for your account.</p>
-      <p>Signed in as <strong id="no-access-email"></strong></p>
-      <button class="btn btn-primary js-signout" type="button">Sign out</button>
-    </section>
-
-    <!-- super_admin only -->
-    <section id="console" class="panel" aria-labelledby="console-title" hidden>
-      <h1 id="console-title">Agents</h1>
-      <dl>
-        <dt>Signed in as</dt>
-        <dd id="console-email"></dd>
-        <dt>Role</dt>
-        <dd><span id="console-role" class="badge"></span></dd>
-      </dl>
-      <p>Agent Console coming next.</p>
-      <button class="btn btn-primary js-signout" type="button">Sign out</button>
-    </section>
-
-    <noscript><p class="message is-error">This page needs JavaScript turned on.</p></noscript>
+  <!-- Signed in, but not a super_admin -->
+  <main id="no-access" class="card narrow" aria-labelledby="no-access-title" hidden>
+    <h1 id="no-access-title" tabindex="-1">You don't have access</h1>
+    <p>The Agents page is only for the Studio admin. If you should have access, ask the Studio owner to turn it on for your account.</p>
+    <p>Signed in as <strong id="no-access-email"></strong></p>
+    <button class="btn btn-primary js-signout" type="button">Sign out</button>
   </main>
+
+  <!-- super_admin only -->
+  <main id="console" class="console" aria-labelledby="console-title" hidden>
+    <aside class="side card">
+      <h1 id="console-title">Agent Console</h1>
+      <label for="agent">Talk to</label>
+      <select id="agent"></select>
+      <p id="agent-about" class="agent-about"></p>
+      <button id="clear" class="btn btn-ghost" type="button">Clear this chat</button>
+      <p class="fine">Agents can read the repo and propose changes to content, docs, knowledge and agent files. Nothing is saved until you click Approve. Up to 30 messages an hour.</p>
+    </aside>
+
+    <section class="chat card" aria-labelledby="chat-title">
+      <h2 id="chat-title" class="visually-hidden">Chat</h2>
+      <ol id="log" class="log" aria-live="polite"></ol>
+
+      <section id="proposal" class="proposal" aria-labelledby="proposal-title" hidden>
+        <h3 id="proposal-title">Proposed changes</h3>
+        <p id="proposal-summary" class="proposal-summary"></p>
+        <ul id="proposal-rejected" class="rejected" hidden></ul>
+        <div id="proposal-files"></div>
+        <div class="proposal-actions">
+          <button id="approve" class="btn btn-primary" type="button">Approve and commit</button>
+          <button id="discard" class="btn btn-ghost" type="button">Discard</button>
+        </div>
+        <p id="approve-note" class="fine">Approving commits to main, and Netlify redeploys the site (about 15 credits).</p>
+      </section>
+
+      <form id="composer" class="composer">
+        <label for="input" class="visually-hidden">Message</label>
+        <textarea id="input" rows="3" maxlength="8000" placeholder="Ask the agent something..." required></textarea>
+        <button id="send" class="btn btn-primary" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <noscript><p class="message is-error">This page needs JavaScript turned on.</p></noscript>
 
   <script src="/js/vendor/supabase.js"></script>
   <script src="/js/supabase-config.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/diff.js"></script>
   <script src="/js/agents.js"></script>
 </body>
 </html>

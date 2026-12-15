@@ -14,4 +14,4 @@ An AI social media team for my coffee and matcha cart, built with the Beach Day 
 2. Run the step 5 research prompt so Claude adds research files to `docs/`.
 3. Start a new session and run `docs/step10-interview-prompts.md`.
 4. Add Supabase login (step 11), then paste `docs/build-prompt.md` to the orchestrator.
-5. Deploy on Netlify with SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY (public) and ANTHROPIC_API_KEY, GITHUB_TOKEN (secret).
+5. Deploy on Netlify with SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY (public) and ANTHROPIC_API_KEY, GITHUB_TOKEN (secret). Agent Console setup: docs/agent-console-setup.md.
