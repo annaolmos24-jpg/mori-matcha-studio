@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Repeating doodle pattern for page and desktop backgrounds. Original line art. -->
+  <g fill="none" stroke="#221D5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.09">
+    <!-- star -->
+    <path d="M30 18 L35 31 L49 32 L38 41 L42 55 L30 47 L18 55 L22 41 L11 32 L25 31 Z"/>
+    <!-- coffee bean -->
+    <ellipse cx="128" cy="34" rx="14" ry="20" transform="rotate(30 128 34)"/>
+    <path d="M120 20 C 132 30, 124 40, 136 48"/>
+    <!-- little cup -->
+    <path d="M190 30 L222 30 L218 58 C 217 64, 213 66, 206 66 C 199 66, 195 64, 194 58 Z"/>
+    <path d="M221 38 C 232 38, 232 52, 219 52"/>
+    <path d="M200 22 C 196 16, 204 12, 200 6"/>
+    <!-- croissant -->
+    <path d="M24 130 C 40 104, 84 104, 100 130 C 90 124, 80 122, 62 122 C 44 122, 34 124, 24 130 Z"/>
+    <path d="M46 112 L50 124 M62 108 L62 122 M78 112 L74 124"/>
+    <!-- whisk -->
+    <path d="M150 150 L156 108 L180 108 L186 150 Z"/>
+    <path d="M158 108 L158 96 L178 96 L178 108"/>
+    <path d="M162 112 L162 148 M168 112 L168 148 M174 112 L174 148"/>
+    <!-- leaf -->
+    <path d="M212 120 C 230 132, 230 156, 212 168 C 194 156, 194 132, 212 120 Z"/>
+    <path d="M212 124 L212 166"/>
+    <!-- tiny stars and sparkles -->
+    <path d="M118 96 L118 108 M112 102 L124 102"/>
+    <path d="M70 200 L70 212 M64 206 L76 206"/>
+    <path d="M226 210 L226 222 M220 216 L232 216"/>
+    <!-- iced cup -->
+    <path d="M120 186 L150 186 L146 232 L124 232 Z"/>
+    <path d="M140 186 L148 168"/>
+    <path d="M128 202 L134 196 L140 202 L134 208 Z"/>
+    <!-- swirl -->
+    <path d="M20 200 C 20 186, 40 186, 40 198 C 40 206, 30 208, 28 200"/>
+  </g>
+</svg>

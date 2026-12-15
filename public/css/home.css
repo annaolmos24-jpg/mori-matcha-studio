@@ -1,0 +1,525 @@
+/* Home page: the Mori Matcha cart, in a hand-drawn doodle style.
+   Brand colors from the visual-identity skill, plus cream paper, matcha and a pink accent.
+   Fonts are self-hosted (see /fonts/README.md). No inline styles: CSP is style-src 'self'. */
+
+@font-face { font-family: "Bagel Fat One"; src: url("/fonts/bagel-fat-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Caveat Brush"; src: url("/fonts/caveat-brush-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("/fonts/courier-prime-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("/fonts/courier-prime-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --osaka: #4730EF;      /* cobalt */
+  --kyoto: #BCE56C;      /* bright matcha */
+  --hokkaido: #221D5E;   /* ink */
+  --tokyo: #65B8EA;
+  --matcha: #8DB255;     /* deeper matcha */
+  --pink: #F4A3C4;
+  --paper: #F4ECDF;
+  --cream: #FFFAF0;
+  --ink: var(--hokkaido);
+  --chunky: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --hand: "Caveat Brush", "Comic Sans MS", cursive;
+  --type: "Courier Prime", "Courier New", ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--serif);
+  color: var(--ink);
+  background: var(--paper) url("/img/doodles.svg") repeat;
+  background-size: 240px 240px;
+  line-height: 1.5;
+}
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1rem 2rem;
+}
+
+/* Hero, like a poster */
+.hero { width: min(100%, 1100px); text-align: center; }
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 0.25rem;
+  font-family: var(--type);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.logo { margin: 0; line-height: 0.95; font-weight: 400; }
+.logo-mori {
+  font-family: var(--chunky);
+  font-size: clamp(3.2rem, 11vw, 7rem);
+  color: var(--osaka);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0 var(--ink);
+  letter-spacing: 0.01em;
+}
+.logo-matcha {
+  margin-left: 0.12em;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  color: var(--matcha);
+}
+.note {
+  display: inline-block;
+  margin: 0.35rem 0 0.5rem;
+  font-family: var(--hand);
+  font-size: clamp(1.2rem, 2.8vw, 1.6rem);
+  color: #C4396F;
+  transform: rotate(-2deg);
+}
+.arrow { width: 42px; height: 28px; vertical-align: middle; }
+
+main { width: 100%; display: flex; flex-direction: column; align-items: center; }
+
+/* The scene keeps its 1200 x 720 shape so items placed with percentages stay put. */
+.scene {
+  position: relative;
+  width: min(100%, 1100px, max(520px, calc((100svh - 19rem) * 1200 / 720)));
+  aspect-ratio: 1200 / 720;
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 8px 8px 0 var(--ink);
+  background: var(--paper);
+}
+.backdrop { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.counter-mark {
+  font-family: var(--chunky);
+  font-size: 72px;
+  fill: var(--cream);
+  stroke: var(--ink);
+  stroke-width: 4px;
+  paint-order: stroke fill;
+}
+.counter-sub {
+  font-family: var(--type);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 4px;
+  fill: var(--ink);
+}
+
+/* Clickable stickers: a cream outline all round, like a die-cut sticker */
+.item {
+  position: absolute;
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  filter:
+    drop-shadow(3px 0 0 var(--cream)) drop-shadow(-3px 0 0 var(--cream))
+    drop-shadow(0 3px 0 var(--cream)) drop-shadow(0 -3px 0 var(--cream));
+  transition: transform 200ms ease;
+}
+.item svg { display: block; width: 100%; height: auto; overflow: visible; }
+.item:hover,
+.item:focus-visible { transform: translateY(-6px) rotate(-2deg); }
+.item:focus-visible { outline: 3px dashed var(--osaka); outline-offset: 8px; border-radius: 12px; }
+
+.item-about  { left: 2.5%;   top: 27.36%; width: 15.83%; }
+.item-cup    { left: 20.83%; top: 40.7%;  width: 10%; }
+.item-laptop { left: 35%;    top: 39.7%;  width: 28.33%; }
+.item-phone  { left: 73.33%; top: 50.28%; width: 6%; }
+
+.sign-big { font-family: var(--chunky); font-size: 34px; fill: var(--osaka); }
+.sign-small { font-family: var(--hand); font-size: 22px; fill: var(--ink); }
+.cup-mark { font-family: var(--chunky); font-size: 26px; fill: var(--cream); stroke: var(--ink); stroke-width: 3px; paint-order: stroke fill; }
+
+.tag {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translate(-50%, -10px) rotate(-3deg);
+  white-space: nowrap;
+  padding: 0.15rem 0.7rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: 1.15rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+.item:hover .tag,
+.item:focus-visible .tag { opacity: 1; }
+
+/* Sticker chips under the scene */
+.quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
+.chip {
+  min-height: 44px;
+  padding: 0.35rem 1.1rem;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: 1.3rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.chip-green { background: var(--kyoto); }
+.chip-pink  { background: var(--pink); }
+.chip-blue  { background: var(--osaka); color: var(--cream); }
+.chip:hover { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 5px 5px 0 var(--ink); }
+.chip:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.chip:focus-visible { outline: 3px dashed var(--osaka); outline-offset: 4px; }
+
+/* Dialogs */
+dialog {
+  border: 0;
+  padding: 0;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: rgba(34, 29, 94, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+dialog[open] { animation: pop 220ms ease-out; }
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.95) rotate(-1deg); }
+  to   { opacity: 1; transform: none; }
+}
+.close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+.close:hover { background: rgba(34, 29, 94, 0.08); }
+.close:focus-visible { outline: 3px dashed var(--osaka); }
+.close-light { color: var(--cream); }
+.close-light:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* Receipt: typewriter on paper, scalloped at both ends */
+.receipt {
+  width: 21rem;
+  overflow: visible;
+  padding: 1.75rem 1.5rem 1.6rem;
+  background: var(--cream);
+  font-family: var(--type);
+  font-size: 0.95rem;
+  text-align: center;
+  box-shadow: 6px 6px 0 rgba(34, 29, 94, 0.25);
+}
+.receipt::before,
+.receipt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+.receipt::before { top: -8px; height: 8px; background: radial-gradient(circle at 8px 8px, var(--cream) 7.5px, transparent 8px) 0 0 / 16px 8px repeat-x; }
+.receipt::after  { bottom: -8px; height: 8px; background: radial-gradient(circle at 8px 0, var(--cream) 7.5px, transparent 8px) 0 0 / 16px 8px repeat-x; }
+.receipt h2 { margin: 0.25rem 0; font-family: var(--type); font-size: 1.05rem; font-weight: 700; }
+.r-shop { margin: 0; font-family: var(--chunky); font-size: 1.35rem; letter-spacing: 0.12em; color: var(--osaka); }
+.r-small { margin: 0.2rem 0; font-size: 0.78rem; opacity: 0.8; text-transform: uppercase; }
+.r-rule { height: 0; margin: 0.8rem 0; border-top: 2px dashed rgba(34, 29, 94, 0.35); }
+.r-lines { margin: 0; text-align: left; }
+.r-lines dt { margin-top: 0.7rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.65; }
+.r-lines dd { margin: 0.1rem 0 0; font-weight: 700; }
+.r-thanks { margin: 0.25rem 0 0; font-weight: 700; letter-spacing: 0.3em; }
+.barcode {
+  height: 42px;
+  margin: 1rem auto 0;
+  width: 80%;
+  background: repeating-linear-gradient(90deg,
+    var(--ink) 0 2px, transparent 2px 4px,
+    var(--ink) 4px 7px, transparent 7px 8px,
+    var(--ink) 8px 9px, transparent 9px 12px);
+}
+.stamp {
+  position: absolute;
+  right: -1rem;
+  bottom: 5.5rem;
+  margin: 0;
+  padding: 0.6rem 0.7rem;
+  border: 3px solid #C4396F;
+  border-radius: 50%;
+  color: #C4396F;
+  font-family: var(--hand);
+  font-size: 1.1rem;
+  line-height: 1.05;
+  transform: rotate(-14deg);
+  background: rgba(244, 163, 196, 0.2);
+}
+
+/* About: cobalt poster with big serif words */
+.about {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  background: var(--osaka);
+  color: var(--cream);
+  overflow: hidden;
+}
+.about-inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+.about-kicker {
+  margin: 0 0 1rem;
+  font-family: var(--hand);
+  font-weight: 400;
+  font-size: 1.8rem;
+  color: var(--pink);
+  transform: rotate(-3deg);
+}
+.about-big {
+  max-width: 38rem;
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.7rem, 4.2vw, 2.9rem);
+  line-height: 1.18;
+}
+.about-big em { font-style: italic; font-weight: 400; color: var(--pink); }
+.about-note { margin: 2rem 0 0; font-family: var(--type); font-size: 0.8rem; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.1em; }
+.about-doodle { position: absolute; right: 8%; top: 12%; width: 110px; transform: rotate(12deg); }
+
+/* Desktop (the laptop screen) */
+.desktop {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  background: var(--paper) url("/img/doodles.svg") repeat;
+  background-size: 240px 240px;
+}
+.desktop[open] { display: flex; flex-direction: column; }
+.menubar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 38px;
+  padding: 0 0.75rem;
+  border-bottom: 3px solid var(--ink);
+  background: var(--cream);
+  font-family: var(--type);
+  font-size: 0.85rem;
+}
+.mb-brand { font-family: var(--chunky); font-size: 1.1rem; color: var(--osaka); }
+.mb-spacer { flex: 1; }
+.mb-clock { font-variant-numeric: tabular-nums; }
+.mb-close {
+  width: 34px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.mb-close:hover { background: rgba(34, 29, 94, 0.1); }
+.mb-close:focus-visible { outline: 3px dashed var(--osaka); }
+
+.windows {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  align-content: center;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 7rem;
+}
+.win {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
+}
+.win-studio { transform: rotate(-1.5deg); }
+.win-days   { transform: translateY(-1.5rem) rotate(1deg); background: var(--kyoto); }
+.win-insta  { transform: rotate(-0.8deg); }
+.win-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.8rem;
+  border-bottom: 3px solid var(--ink);
+  background: var(--paper);
+}
+.win-bar h3 { margin: 0; font-family: var(--chunky); font-weight: 400; font-size: 1.05rem; }
+.dots { display: inline-flex; gap: 6px; }
+.dots i { width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 50%; background: var(--pink); }
+.dots i:nth-child(2) { background: var(--kyoto); }
+.dots i:nth-child(3) { background: var(--osaka); }
+.win-body { padding: 1.1rem 1.2rem 1.3rem; }
+.win-body p { margin: 0 0 0.75rem; }
+.win-big { font-family: var(--serif); font-weight: 900; font-size: 1.6rem; line-height: 1.1; }
+.win-big em { font-weight: 400; color: var(--osaka); }
+.win-btn {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.45rem 1.1rem;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--osaka);
+  color: var(--cream);
+  font-family: var(--hand);
+  font-size: 1.25rem;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.win-btn:focus-visible { outline: 3px dashed var(--ink); outline-offset: 3px; }
+.win-btn-pink { background: var(--pink); color: var(--ink); }
+.days { margin: 0 0 0.75rem; padding: 0; list-style: none; font-family: var(--type); }
+.days li { display: flex; justify-content: space-between; padding: 0.45rem 0; border-bottom: 2px dashed rgba(34, 29, 94, 0.35); }
+.days strong { font-family: var(--chunky); font-weight: 400; font-size: 1.1rem; }
+.next { font-family: var(--hand); font-size: 1.35rem; }
+.next strong { font-weight: 400; color: var(--osaka); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 1rem; }
+.grid i { aspect-ratio: 1; border: 2.5px solid var(--ink); border-radius: 6px; background: var(--kyoto); }
+.grid i:nth-child(2) { background: var(--osaka); }
+.grid i:nth-child(3) { background: var(--pink); }
+.grid i:nth-child(4) { background: var(--cream); }
+.grid i:nth-child(5) { background: var(--matcha); }
+.grid i:nth-child(6) { background: var(--pink); }
+
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  background: var(--cream);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.dock-app {
+  position: relative;
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 150ms ease;
+}
+.dock-app:hover, .dock-app:focus-visible { transform: translateY(-8px) rotate(-4deg); }
+.dock-app:focus-visible { outline: 3px dashed var(--osaka); outline-offset: 3px; border-radius: 14px; }
+.ic {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  font-family: var(--chunky);
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+.ic-studio { background: var(--osaka); color: var(--cream); }
+.ic-cup    { background: var(--kyoto); }
+.ic-insta  { background: var(--pink); }
+.ic-about  { background: var(--paper); font-family: var(--hand); }
+.ic-exit   { background: var(--ink); color: var(--cream); }
+.dock-label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0.1rem 0.6rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: 1rem;
+  opacity: 0;
+  pointer-events: none;
+}
+.dock-app:hover .dock-label, .dock-app:focus-visible .dock-label { opacity: 1; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .scene { border-width: 3px; border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); }
+  .tag { display: none; }
+  .hero-top { font-size: 0.7rem; }
+  .logo-mori { -webkit-text-stroke-width: 2px; text-shadow: 3px 3px 0 var(--ink); }
+  .windows {
+    grid-template-columns: 1fr;
+    grid-auto-rows: max-content;
+    align-content: start;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 1.25rem 1.25rem 6.5rem;
+    gap: 1.25rem;
+  }
+  .win-studio, .win-days, .win-insta { transform: none; }
+  .mb-item { display: none; }
+  .grid { max-width: 12rem; }
+  .ic { width: 44px; height: 44px; font-size: 1.2rem; }
+  .desktop[open] { overflow: hidden; }
+  .about-doodle { width: 70px; top: 6%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item, .dock-app, .chip { transition: none; }
+  .item:hover, .item:focus-visible, .dock-app:hover, .dock-app:focus-visible { transform: none; }
+  dialog[open] { animation: none; }
+}

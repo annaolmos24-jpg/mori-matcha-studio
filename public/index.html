@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4ECDF">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Mori Matcha, a coffee and matcha cart in Parkland, FL. Pull up a stool.">
+  <title>Mori Matcha | Parkland, FL</title>
+  <link rel="preload" href="/fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+  <!-- Shared SVG filter (hand-drawn wobble) and the cup clip. Used by the scene and stickers. -->
+  <svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <clipPath id="cup-clip">
+        <path d="M18 70 L132 70 L118 222 C 117 228, 112 230, 106 230 L44 230 C 38 230, 33 228, 32 222 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <div class="page">
+    <header class="hero">
+      <p class="hero-top"><span>Parkland, FL</span><span>coffee &amp; matcha cart</span></p>
+      <h1 class="logo"><span class="logo-mori">mori</span> <span class="logo-matcha">matcha.</span></h1>
+      <p class="note">pull up a stool! tap anything on the counter
+        <svg class="arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M4 6 C 20 4, 38 10, 46 30 M36 26 L46 32 L52 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </p>
+    </header>
+
+    <main>
+      <div class="scene" aria-label="The Mori Matcha cart counter. Tap the sign, the iced matcha, the laptop or the phone.">
+        <svg class="backdrop" viewBox="0 0 1200 720" aria-hidden="true" focusable="false">
+          <rect width="1200" height="720" fill="#F4ECDF"/>
+
+          <g filter="url(#wobble)" fill="none" stroke="#221D5E" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Awning -->
+            <g stroke-width="4">
+              <path d="M0 0 L1200 0 L1200 46 L0 46 Z" fill="#BCE56C"/>
+              <g fill="#FFFAF0" stroke-width="3">
+                <rect x="60" y="0" width="60" height="46"/><rect x="180" y="0" width="60" height="46"/><rect x="300" y="0" width="60" height="46"/>
+                <rect x="420" y="0" width="60" height="46"/><rect x="540" y="0" width="60" height="46"/><rect x="660" y="0" width="60" height="46"/>
+                <rect x="780" y="0" width="60" height="46"/><rect x="900" y="0" width="60" height="46"/><rect x="1020" y="0" width="60" height="46"/>
+                <rect x="1140" y="0" width="60" height="46"/>
+              </g>
+              <path d="M0 46 Q30 80 60 46 Q90 80 120 46 Q150 80 180 46 Q210 80 240 46 Q270 80 300 46 Q330 80 360 46 Q390 80 420 46 Q450 80 480 46 Q510 80 540 46 Q570 80 600 46 Q630 80 660 46 Q690 80 720 46 Q750 80 780 46 Q810 80 840 46 Q870 80 900 46 Q930 80 960 46 Q990 80 1020 46 Q1050 80 1080 46 Q1110 80 1140 46 Q1170 80 1200 46" fill="#BCE56C"/>
+            </g>
+
+            <!-- Faint wall doodles -->
+            <g stroke-width="2.5" opacity="0.28">
+              <path d="M450 120 L456 136 L473 137 L460 148 L464 165 L450 155 L436 165 L440 148 L427 137 L444 136 Z"/>
+              <path d="M760 150 L766 166 L783 167 L770 178 L774 195 L760 185 L746 195 L750 178 L737 167 L754 166 Z"/>
+              <path d="M600 110 L600 130 M590 120 L610 120"/>
+              <path d="M1150 140 L1150 158 M1141 149 L1159 149"/>
+              <ellipse cx="560" cy="170" rx="12" ry="18" transform="rotate(30 560 170)"/>
+              <path d="M553 158 C 563 167, 556 176, 567 183"/>
+              <path d="M650 200 C 650 186, 670 186, 670 198 C 670 206, 660 208, 658 200"/>
+            </g>
+
+            <!-- Window with a palm (South Florida) -->
+            <g stroke-width="4">
+              <rect x="880" y="104" width="200" height="190" rx="10" fill="#FFFAF0"/>
+              <rect x="894" y="118" width="172" height="162" rx="4" fill="#CFE9F7"/>
+              <path d="M970 280 C 966 240, 972 210, 984 180"/>
+              <path d="M984 180 C 960 166, 932 170, 914 186 C 940 180, 962 182, 984 186" fill="#8DB255"/>
+              <path d="M984 180 C 1004 160, 1034 160, 1052 174 C 1026 172, 1004 178, 986 188" fill="#8DB255"/>
+              <path d="M984 180 C 976 154, 956 140, 932 138 C 956 150, 970 166, 982 186" fill="#8DB255"/>
+              <path d="M984 180 C 996 154, 1016 142, 1040 142 C 1018 154, 1000 168, 988 186" fill="#8DB255"/>
+            </g>
+
+            <!-- Shelf with jars and a whisk -->
+            <g stroke-width="4">
+              <path d="M60 250 L380 250"/>
+              <path d="M90 250 L90 180 C 90 172, 96 168, 104 168 L130 168 C 138 168, 144 172, 144 180 L144 250" fill="#BCE56C"/>
+              <path d="M92 196 L142 196"/>
+              <path d="M164 250 L164 196 C 164 190, 168 186, 174 186 L204 186 C 210 186, 214 190, 214 196 L214 250" fill="#F4A3C4"/>
+              <path d="M234 250 L234 174 C 234 166, 240 162, 248 162 L272 162 C 280 162, 286 166, 286 174 L286 250" fill="#4730EF"/>
+              <path d="M246 196 L274 196" stroke="#FFFAF0"/>
+              <path d="M308 250 L316 208 L344 208 L352 250 Z" fill="#FFFAF0"/>
+              <path d="M318 208 L318 194 L342 194 L342 208" fill="#FFFAF0"/>
+              <path d="M324 214 L322 246 M330 214 L330 246 M336 214 L338 246" stroke-width="2.5"/>
+            </g>
+
+            <!-- Counter -->
+            <g stroke-width="5">
+              <path d="M-10 470 C 300 466, 900 474, 1210 468 L1210 730 L-10 730 Z" fill="#8DB255"/>
+              <path d="M-10 470 C 300 466, 900 474, 1210 468 L1210 492 C 900 498, 300 490, -10 494 Z" fill="#FFFAF0"/>
+              <path d="M120 520 L120 700 M1080 520 L1080 700" stroke-width="3" opacity="0.4"/>
+            </g>
+
+            <!-- Croissant on a plate -->
+            <g stroke-width="4">
+              <ellipse cx="822" cy="462" rx="44" ry="10" fill="#FFFAF0"/>
+              <path d="M786 456 C 798 424, 846 424, 858 456 C 846 448, 834 446, 822 446 C 810 446, 798 448, 786 456 Z" fill="#E7B36A"/>
+              <path d="M806 434 L810 448 M822 430 L822 446 M838 434 L834 448" stroke-width="3"/>
+            </g>
+
+            <!-- The pup, peeking over the counter and hugging a little iced matcha -->
+            <g stroke-width="4.5">
+              <path d="M990 470 C 990 400, 1010 372, 1056 372 C 1102 372, 1122 400, 1122 470" fill="#FFFAF0"/>
+              <path d="M1012 330 C 992 336, 984 372, 996 396 C 1008 388, 1014 368, 1020 346" fill="#221D5E"/>
+              <path d="M1100 330 C 1120 336, 1128 372, 1116 396 C 1104 388, 1098 368, 1092 346" fill="#221D5E"/>
+              <circle cx="1056" cy="340" r="50" fill="#FFFAF0"/>
+              <path d="M1036 336 Q1042 330 1048 336 M1064 336 Q1070 330 1076 336" stroke-width="4"/>
+              <ellipse cx="1056" cy="352" rx="8" ry="6" fill="#221D5E"/>
+              <path d="M1048 364 Q1056 372 1064 364" stroke-width="3.5"/>
+              <ellipse cx="1028" cy="356" rx="8" ry="5" fill="#F4A3C4" stroke="none"/>
+              <ellipse cx="1084" cy="356" rx="8" ry="5" fill="#F4A3C4" stroke="none"/>
+              <path d="M1036 400 L1076 400 L1072 460 L1040 460 Z" fill="#BCE56C"/>
+              <path d="M1062 400 L1072 376" stroke-width="4"/>
+              <path d="M1048 420 L1054 414 L1060 420 L1054 426 Z" fill="#FFFAF0" stroke-width="2.5"/>
+              <path d="M1012 430 C 1020 418, 1034 418, 1040 428 C 1036 440, 1022 442, 1012 430 Z" fill="#FFFAF0"/>
+              <path d="M1100 430 C 1092 418, 1078 418, 1072 428 C 1076 440, 1090 442, 1100 430 Z" fill="#FFFAF0"/>
+            </g>
+
+            <g stroke-width="3">
+              <path d="M1140 300 L1140 316 M1132 308 L1148 308"/>
+              <path d="M966 300 L972 290 M960 316 L948 314"/>
+            </g>
+          </g>
+
+          <text x="600" y="610" text-anchor="middle" class="counter-mark">mori matcha</text>
+          <text x="600" y="660" text-anchor="middle" class="counter-sub">WHISKED TO ORDER &#183; PARKLAND, FL</text>
+        </svg>
+
+        <!-- Doodle person holding a sign: About -->
+        <button class="item item-about" type="button" data-open="about-dialog">
+          <svg viewBox="0 0 220 330" aria-hidden="true" focusable="false">
+            <g filter="url(#wobble)" fill="none" stroke="#221D5E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M52 330 C 50 262, 70 226, 110 226 C 150 226, 170 262, 168 330 Z" fill="#F4A3C4"/>
+              <path d="M78 238 C 64 210, 46 170, 40 120"/>
+              <path d="M142 238 C 156 210, 174 170, 180 120"/>
+              <circle cx="110" cy="190" r="36" fill="#FFFAF0"/>
+              <path d="M80 176 C 84 150, 136 148, 140 176 C 130 166, 96 166, 80 176 Z" fill="#221D5E"/>
+              <path d="M96 192 Q101 186 106 192 M114 192 Q119 186 124 192" stroke-width="3.5"/>
+              <path d="M100 206 Q110 216 120 206" stroke-width="3.5"/>
+              <rect x="14" y="20" width="192" height="104" rx="12" fill="#FFFAF0" transform="rotate(-3 110 72)"/>
+              <circle cx="40" cy="122" r="9" fill="#FFFAF0"/>
+              <circle cx="180" cy="118" r="9" fill="#FFFAF0"/>
+            </g>
+            <text x="110" y="70" text-anchor="middle" class="sign-big" transform="rotate(-3 110 72)">our story</text>
+            <text x="110" y="102" text-anchor="middle" class="sign-small" transform="rotate(-3 110 72)">come say hi &#9734;</text>
+          </svg>
+          <span class="tag">About us</span>
+        </button>
+
+        <!-- Iced matcha with star ice: receipt -->
+        <button class="item item-cup" type="button" data-open="receipt-dialog">
+          <svg viewBox="0 0 150 236" aria-hidden="true" focusable="false">
+            <g filter="url(#wobble)" stroke="#221D5E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M88 2 L100 2 L86 96 L74 96 Z" fill="#F4A3C4"/>
+              <g clip-path="url(#cup-clip)">
+                <rect x="0" y="70" width="150" height="170" fill="#FFFFFF" stroke="none"/>
+                <path d="M0 104 C 30 96, 60 112, 90 102 C 110 96, 130 104, 150 100 L150 240 L0 240 Z" fill="#8DB255" stroke="none"/>
+                <path d="M0 104 C 30 96, 60 112, 90 102 C 110 96, 130 104, 150 100 L150 128 C 120 136, 90 120, 60 132 C 40 140, 20 128, 0 134 Z" fill="#F3F7E6" stroke="none"/>
+                <path d="M44 116 L50 130 L65 131 L54 140 L58 155 L44 146 L30 155 L34 140 L23 131 L38 130 Z" fill="#E9F6CF" stroke-width="3"/>
+                <path d="M100 150 L105 162 L118 163 L108 171 L111 184 L100 176 L89 184 L92 171 L82 163 L95 162 Z" fill="#E9F6CF" stroke-width="3"/>
+                <path d="M54 168 L58 178 L69 179 L61 186 L63 197 L54 191 L45 197 L47 186 L39 179 L50 178 Z" fill="#E9F6CF" stroke-width="3"/>
+              </g>
+              <path d="M18 70 L132 70 L118 222 C 117 228, 112 230, 106 230 L44 230 C 38 230, 33 228, 32 222 Z" fill="none"/>
+              <path d="M10 70 L140 70 C 142 62, 138 58, 130 58 L20 58 C 12 58, 8 62, 10 70 Z" fill="#FFFAF0"/>
+            </g>
+            <text x="75" y="222" text-anchor="middle" class="cup-mark">mori</text>
+          </svg>
+          <span class="tag">What's in the cup</span>
+        </button>
+
+        <!-- Laptop: opens the desktop -->
+        <button class="item item-laptop" type="button" data-open="desktop-dialog">
+          <svg viewBox="0 0 340 196" aria-hidden="true" focusable="false">
+            <g filter="url(#wobble)" stroke="#221D5E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="34" y="4" width="272" height="164" rx="12" fill="#FFFAF0"/>
+              <rect x="48" y="18" width="244" height="136" rx="4" fill="#4730EF"/>
+              <rect x="64" y="36" width="96" height="66" rx="6" fill="#FFFAF0" stroke-width="3"/>
+              <path d="M64 50 L160 50" stroke-width="3"/>
+              <path d="M74 64 L140 64 M74 76 L128 76 M74 88 L110 88" stroke-width="3"/>
+              <rect x="176" y="56" width="98" height="74" rx="6" fill="#BCE56C" stroke-width="3"/>
+              <path d="M225 72 L230 84 L243 85 L233 93 L236 106 L225 98 L214 106 L217 93 L207 85 L220 84 Z" fill="#FFFAF0" stroke-width="3"/>
+              <path d="M70 120 L70 136 M62 128 L78 128" stroke="#FFFAF0" stroke-width="3"/>
+              <path d="M2 168 L338 168 L324 190 L16 190 Z" fill="#FFFAF0"/>
+              <path d="M146 168 L194 168" stroke-width="6"/>
+            </g>
+          </svg>
+          <span class="tag">Open the laptop</span>
+        </button>
+
+        <!-- Phone: Instagram -->
+        <a class="item item-phone" href="https://www.instagram.com/morimatcha.fl/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 90 150" aria-hidden="true" focusable="false">
+            <g filter="url(#wobble)" stroke="#221D5E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 146 L72 146 L64 118 L26 118 Z" fill="#FFFAF0"/>
+              <rect x="14" y="4" width="62" height="122" rx="12" fill="#FFFAF0"/>
+              <rect x="22" y="16" width="46" height="98" rx="5" fill="#F4ECDF" stroke-width="2.5"/>
+              <circle cx="32" cy="27" r="5" fill="#F4A3C4" stroke-width="2.5"/>
+              <path d="M42 27 L60 27" stroke-width="3"/>
+              <g stroke-width="2.5">
+                <rect x="26" y="38" width="12" height="12" fill="#BCE56C"/><rect x="39" y="38" width="12" height="12" fill="#4730EF"/><rect x="52" y="38" width="12" height="12" fill="#F4A3C4"/>
+                <rect x="26" y="51" width="12" height="12" fill="#F4A3C4"/><rect x="39" y="51" width="12" height="12" fill="#8DB255"/><rect x="52" y="51" width="12" height="12" fill="#FFFAF0"/>
+                <rect x="26" y="64" width="12" height="12" fill="#4730EF"/><rect x="39" y="64" width="12" height="12" fill="#FFFAF0"/><rect x="52" y="64" width="12" height="12" fill="#BCE56C"/>
+              </g>
+              <rect x="28" y="88" width="34" height="12" rx="6" fill="#4730EF" stroke-width="2.5"/>
+            </g>
+          </svg>
+          <span class="tag">@morimatcha.fl</span>
+        </a>
+      </div>
+
+      <nav class="quick" aria-label="Around the cart">
+        <button class="chip" type="button" data-open="desktop-dialog">the laptop</button>
+        <button class="chip chip-green" type="button" data-open="receipt-dialog">what's in the cup</button>
+        <a class="chip chip-pink" href="https://www.instagram.com/morimatcha.fl/" target="_blank" rel="noopener noreferrer">instagram</a>
+        <button class="chip chip-blue" type="button" data-open="about-dialog">about us</button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- The laptop's desktop -->
+  <dialog id="desktop-dialog" class="desktop" aria-labelledby="desktop-title">
+    <div class="menubar">
+      <span class="mb-brand">mori</span>
+      <span class="mb-item">File</span><span class="mb-item">Edit</span><span class="mb-item">View</span>
+      <span class="mb-spacer"></span>
+      <span id="mb-clock" class="mb-clock"></span>
+      <button class="mb-close" type="button" data-close aria-label="Close the laptop">&times;</button>
+    </div>
+    <h2 id="desktop-title" class="visually-hidden">Mori Matcha desktop</h2>
+
+    <div class="windows">
+      <section class="win win-studio" aria-labelledby="w-studio">
+        <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h3 id="w-studio">studio</h3></div>
+        <div class="win-body">
+          <p class="win-big">Our social team, <em>all in one place.</em></p>
+          <p>Cart Day Score, the content calendar and the agents. For the Mori Matcha crew.</p>
+          <a class="win-btn" href="/agents.html">Open the Studio</a>
+        </div>
+      </section>
+
+      <section class="win win-days" aria-labelledby="w-days">
+        <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h3 id="w-days">cart days</h3></div>
+        <div class="win-body">
+          <ul class="days">
+            <li><strong>Wednesday</strong><span>8 to 12</span></li>
+            <li><strong>Sunday</strong><span>8 to 10</span></li>
+          </ul>
+          <p class="next">next up: <strong id="d-next"></strong></p>
+        </div>
+      </section>
+
+      <section class="win win-insta" aria-labelledby="w-insta">
+        <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h3 id="w-insta">instagram</h3></div>
+        <div class="win-body">
+          <div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <a class="win-btn win-btn-pink" href="https://www.instagram.com/morimatcha.fl/" target="_blank" rel="noopener noreferrer">@morimatcha.fl</a>
+        </div>
+      </section>
+    </div>
+
+    <nav class="dock" aria-label="Dock">
+      <a class="dock-app" href="/agents.html"><span class="ic ic-studio" aria-hidden="true">S</span><span class="dock-label">Studio</span></a>
+      <button class="dock-app" type="button" data-swap="receipt-dialog"><span class="ic ic-cup" aria-hidden="true">&#9734;</span><span class="dock-label">Receipt</span></button>
+      <a class="dock-app" href="https://www.instagram.com/morimatcha.fl/" target="_blank" rel="noopener noreferrer"><span class="ic ic-insta" aria-hidden="true">@</span><span class="dock-label">Instagram</span></a>
+      <button class="dock-app" type="button" data-swap="about-dialog"><span class="ic ic-about" aria-hidden="true">hi</span><span class="dock-label">About</span></button>
+      <button class="dock-app" type="button" data-close><span class="ic ic-exit" aria-hidden="true">&#8617;</span><span class="dock-label">Back to the cart</span></button>
+    </nav>
+  </dialog>
+
+  <!-- Receipt -->
+  <dialog id="receipt-dialog" class="receipt" aria-labelledby="receipt-title">
+    <button class="close" type="button" data-close aria-label="Close">&times;</button>
+    <p class="r-shop">MORI MATCHA</p>
+    <p class="r-small">PARKLAND, FL</p>
+    <p class="r-rule" aria-hidden="true"></p>
+    <h2 id="receipt-title">what's in my cup today</h2>
+    <p class="r-small"><span id="r-date"></span> &middot; <span id="r-time"></span><br>ORDER <span id="r-order"></span></p>
+    <p class="r-rule" aria-hidden="true"></p>
+    <dl class="r-lines">
+      <dt>drinking</dt>
+      <dd id="r-drinking"></dd>
+      <dt>working on</dt>
+      <dd id="r-working"></dd>
+      <dt>next cart day</dt>
+      <dd id="r-next"></dd>
+      <dt>listening to</dt>
+      <dd id="r-listening"></dd>
+    </dl>
+    <p class="r-rule" aria-hidden="true"></p>
+    <p class="r-thanks">THANK YOU</p>
+    <p class="r-small">come again soon</p>
+    <div class="barcode" aria-hidden="true"></div>
+    <p class="stamp" aria-hidden="true">see you<br>soon!</p>
+  </dialog>
+
+  <!-- About -->
+  <dialog id="about-dialog" class="about" aria-labelledby="about-title">
+    <button class="close close-light" type="button" data-close aria-label="Close">&times;</button>
+    <div class="about-inner">
+      <h2 id="about-title" class="about-kicker">about us</h2>
+      <p class="about-big">Made in Parkland, FL. <em>Matcha,</em> whisked to order.
+        A little cart for neighbors, regulars and the Sunday market crowd.
+        Loves good mornings and, duh, <em>coffee.</em></p>
+      <p class="about-note">press esc to go back</p>
+    </div>
+    <svg class="about-doodle" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <path d="M60 8 L70 42 L106 44 L78 64 L88 100 L60 80 L32 100 L42 64 L14 44 L50 42 Z" fill="none" stroke="#F4A3C4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </dialog>
+
+  <script src="/js/home.js"></script>
+</body>
+</html>
