@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4730EF">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="How the Mori Matcha Social Studio works.">
+  <title>How it works | Mori Matcha Studio</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Mori Studio">
+  <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="wordmark" href="/studio.html" aria-label="Mori Matcha Studio, This Week"><span class="w-mori">mori</span><span class="w-matcha">matcha.</span><span class="w-studio">Studio</span></a>
+    <nav class="tabs" aria-label="Studio">
+      <a href="/studio.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h15a3 3 0 0 1 0 6h-1"/><path d="M3 11v5a5 5 0 0 0 5 5h4a5 5 0 0 0 5-5v-5"/><path d="M8 3v4M12 3v4"/></svg>This Week</a>
+      <a href="/calendar.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
+      <a href="/agents.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-3-5.5"/></svg>Agents</a>
+    </nav>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="page-head">
+      <p class="eyebrow">How it works</p>
+      <h1>Your social team, explained.</h1>
+      <p class="lede">The Studio plans Mori Matcha's Instagram around the cart. Here is what each screen does and how a change gets from an agent to the live site.</p>
+    </div>
+
+    <h2>The Cart Day Score</h2>
+    <p>Every Wednesday (8 to 12) and Sunday (8 to 10) gets a score from 0 to 100. It answers one question: how strong will this cart day be compared with a normal one?</p>
+    <ul>
+      <li><strong>Starts at 50</strong>, a normal cart day.</li>
+      <li><strong>Local events</strong> add or take away up to 20 points. The Parkland Farmers' Market is +15.</li>
+      <li><strong>US holidays</strong> add 10. A Sunday before a Monday holiday adds 5 for the long weekend.</li>
+      <li><strong>Past sales</strong> will add or take away up to 30 once there are 4 same-weekday cart days of history. Until then every score says <em>estimate</em>.</li>
+    </ul>
+    <p>75 and up is a <strong>Big day</strong> (hype it), 55 to 74 a <strong>Good day</strong>, 40 to 54 a <strong>Normal day</strong>, and under 40 a <strong>Slow day</strong> (give people a reason to come). Each card lists every reason, so you can always see the math.</p>
+
+    <h2>The team</h2>
+    <p>Seventeen AI agents, each with a job, a personality, a model and a knowledge folder. Maya, the orchestrator, plans work in waves and passes it between experts. Nobody posts, sends or deploys anything without your OK.</p>
+
+    <h2>Chat and Approve</h2>
+    <ol class="steps">
+      <li>Open <a href="/agents.html">Agents</a> and sign in. Only the Studio admin gets in.</li>
+      <li>Pick an agent and ask for something, like "Add next month's market Sundays to the calendar".</li>
+      <li>If the agent wants to change a file, you see the change as a diff: lines added and lines removed.</li>
+      <li>Click <strong>Approve</strong> to commit it to GitHub, or <strong>Discard</strong> to drop it. Netlify redeploys the site a minute or two after a commit.</li>
+    </ol>
+
+    <h2>What agents can change</h2>
+    <p>Only content and team notes: <code>public/content/</code>, <code>docs/</code>, <code>knowledge/</code> and <code>README.md</code>. Code, security headers, sign-in, database files, settings and the agent definitions themselves are off limits, and the server checks this again on every Approve.</p>
+
+    <h2>Where things live</h2>
+    <div class="diagram" tabindex="0" role="img" aria-label="Diagram: the browser app loads holidays from Nager.Date and content files from the site. The Agents page calls two Netlify Functions, which check you are the admin, then call Claude or GitHub. A commit to GitHub triggers a Netlify deploy.">Studio app (this site, works offline)
+ |- Nager.Date ............ US holidays, saved 7 days
+ |- content/*.json ........ events and calendar posts
+ '- Agents page (admin only)
+     |- /api/agents ....... the team list
+     |- /api/agent-chat ... Claude (key stays on Netlify)
+     '- /api/approve ...... GitHub commit (token stays on Netlify)
+                              '- main -> Netlify deploy</div>
+
+    <h2>Offline</h2>
+    <p>Install the Studio from your browser (on iPhone: Share, then Add to Home Screen). This Week and the calendar open without a connection using the last saved data. Agent chat needs a connection.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <nav aria-label="Footer">
+        <a href="/how-it-works.html">How it works</a>
+        <a href="/resources.html">Resources</a>
+        <a href="/">Café home</a>
+      </nav>
+      <span class="spacer"></span>
+      <p>Mori Matcha Studio, Parkland, FL. Cart days Wed 8 to 12, Sun 8 to 10.</p>
+    </div>
+  </footer>
+  <script src="/js/pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Mori Matcha Social Studio",
+  "short_name": "Mori Studio",
+  "description": "Cart Day Scores, holidays and the content calendar for Mori Matcha.",
+  "id": "/studio.html",
+  "start_url": "/studio.html?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#4730EF",
+  "background_color": "#FFFFFF",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

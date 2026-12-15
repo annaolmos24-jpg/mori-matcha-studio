@@ -10,7 +10,7 @@ No weather. Open-Meteo is not used (Oriana's decision, 2026-12-14).
 
 Holidays: GET https://nagerholidays.com/api/v4/Holidays/US/{year}. Do not use the old v3 URL (date.nager.at/api/v3/PublicHolidays), which loses support on 2027-01-31. Count a day if holidayTypes includes "Public" and (nationalHoliday is true or subdivisionCodes includes "US-FL"). Fetch this year and next. Cache 7 days.
 
-Events: content/events.json in the repo, [{ date, name, points }] with points -20 to +20.
+Events: public/content/events.json in the repo (served at /content/events.json), [{ date, name, points }] with points -20 to +20.
 
 Sales: Supabase table sales_days (RLS, super_admin only). Never put sales numbers in the repo, because the repo is public. Oriana imports a CSV (date, total_sales, orders) from her point of sale or a spreadsheet.
 

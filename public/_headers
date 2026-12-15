@@ -3,8 +3,12 @@
 # connect-src allows the Supabase project API (auth + profiles). If a Supabase
 # custom domain is added later, list it here too. Google sign-in is a full-page
 # redirect, so it needs no CSP entry.
+# Nager.Date (public US holidays, no key, read-only JSON): nagerholidays.com
+# serves v4; date.nager.at serves v3 until its 2027-01-31 end of life. Remove
+# date.nager.at after that date. Claude and GitHub are only called from
+# Netlify Functions, so they are deliberately NOT in connect-src.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://fzozfovntjrplxzcyeps.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://fzozfovntjrplxzcyeps.supabase.co https://nagerholidays.com https://date.nager.at; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
@@ -13,3 +17,13 @@
   Cache-Control: no-store
 /login.html
   Cache-Control: no-store
+/api/*
+  Cache-Control: no-store
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
+/content/*
+  Cache-Control: no-cache

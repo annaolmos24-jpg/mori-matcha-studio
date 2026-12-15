@@ -1,0 +1,5 @@
+[
+  { "date": "2026-12-25", "localName": "Christmas Day", "name": "Christmas Day", "countryCode": "US", "fixed": false, "global": true, "counties": null, "launchYear": null, "types": ["Public"] },
+  { "date": "2026-11-26", "localName": "Thanksgiving Day", "name": "Thanksgiving Day", "countryCode": "US", "fixed": false, "global": true, "counties": null, "launchYear": null, "types": ["Public"] },
+  { "date": "2026-10-12", "localName": "Columbus Day", "name": "Columbus Day", "countryCode": "US", "fixed": false, "global": false, "counties": ["US-AL", "US-AZ"], "launchYear": null, "types": ["Public"] }
+]

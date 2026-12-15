@@ -6,6 +6,13 @@
 [build]
   publish = "public"
   functions = "netlify/functions"
+  # Rebuilds the agent list the functions bundle (from .claude/agents,
+  # docs/agent-brains.md, .claude/skills and knowledge/), so an approved
+  # change to an agent shows up on the next deploy. Node only, no secrets.
+  command = "node scripts/build-agents-manifest.mjs"
+
+# ANTHROPIC_API_KEY and GITHUB_TOKEN are set in the Netlify UI only, marked
+# "Contains secret values". See README.md.
 
 [dev]
   publish = "public"

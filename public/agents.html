@@ -2,45 +2,109 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#4730EF">
   <meta name="robots" content="noindex">
   <title>Agents | Mori Matcha Studio</title>
-  <link rel="stylesheet" href="/css/auth.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/studio.css">
 </head>
 <body>
-  <main class="auth-card">
-    <p class="brand">Mori Matcha Studio</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="wordmark" href="/studio.html" aria-label="Mori Matcha Studio, This Week"><span class="w-mori">mori</span><span class="w-matcha">matcha.</span><span class="w-studio">Studio</span></a>
+    <nav class="tabs" aria-label="Studio">
+      <a href="/studio.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h15a3 3 0 0 1 0 6h-1"/><path d="M3 11v5a5 5 0 0 0 5 5h4a5 5 0 0 0 5-5v-5"/><path d="M8 3v4M12 3v4"/></svg>This Week</a>
+      <a href="/calendar.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
+      <a href="/agents.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-3-5.5"/></svg>Agents</a>
+    </nav>
+  </header>
 
-    <p id="status" class="message" role="status" aria-live="polite" aria-atomic="true">Checking your access...</p>
+  <main id="main">
+    <div class="page-head">
+      <p class="eyebrow">Agent Console</p>
+      <h1>Chat with the team.</h1>
+      <p class="lede">Pick an agent, ask for what you need, and review any file change as a diff. Nothing is committed until you click Approve.</p>
+      <p id="status" class="status-line" role="status" aria-live="polite" aria-atomic="true">Checking your access...</p>
+    </div>
 
     <!-- Signed in, but not a super_admin -->
-    <section id="no-access" class="panel" aria-labelledby="no-access-title" hidden>
-      <h1 id="no-access-title" tabindex="-1">You don't have access</h1>
-      <p>The Agents page is only for the Studio admin. If you should have access, ask the Studio owner to turn it on for your account.</p>
+    <section id="no-access" class="card gate" aria-labelledby="no-access-title" hidden>
+      <h2 id="no-access-title" tabindex="-1">You don't have access</h2>
+      <p>The Agent Console is only for the Studio admin. If you should have access, ask the Studio owner to turn it on for your account.</p>
       <p>Signed in as <strong id="no-access-email"></strong></p>
-      <button class="btn btn-primary js-signout" type="button">Sign out</button>
+      <button class="btn btn-secondary js-signout" type="button">Sign out</button>
     </section>
 
     <!-- super_admin only -->
-    <section id="console" class="panel" aria-labelledby="console-title" hidden>
-      <h1 id="console-title">Agents</h1>
-      <dl>
-        <dt>Signed in as</dt>
-        <dd id="console-email"></dd>
-        <dt>Role</dt>
-        <dd><span id="console-role" class="badge"></span></dd>
-      </dl>
-      <p>Agent Console coming next.</p>
-      <button class="btn btn-primary js-signout" type="button">Sign out</button>
-    </section>
+    <div id="console" hidden>
+      <div class="console">
+        <details id="team" class="card" open>
+          <summary><strong>The team</strong> <span id="team-count" class="small"></span></summary>
+          <ul id="agent-list" class="agent-list" aria-label="Agents"></ul>
+        </details>
 
-    <noscript><p class="message is-error">This page needs JavaScript turned on.</p></noscript>
+        <section class="card" aria-labelledby="agent-name">
+          <div id="agent-detail" class="agent-detail">
+            <h2 id="agent-name" tabindex="-1">Pick an agent</h2>
+            <p id="agent-desc">Choose someone from the team to start a chat.</p>
+            <dl id="agent-facts" hidden>
+              <dt>Model</dt><dd id="agent-model"></dd>
+              <dt>Personality</dt><dd id="agent-personality"></dd>
+              <dt>Skills</dt><dd id="agent-skills"></dd>
+              <dt>Knowledge</dt><dd><ul id="agent-knowledge"></ul></dd>
+            </dl>
+          </div>
+
+          <div id="chat" class="chat" aria-live="polite" aria-label="Conversation"></div>
+
+          <form id="composer" class="composer" hidden>
+            <div>
+              <label for="prompt" class="visually-hidden">Message</label>
+              <textarea id="prompt" rows="2" maxlength="8000" placeholder="Ask for a plan, a caption, or a change..." required></textarea>
+              <p id="counter" class="counter muted">0 / 8000</p>
+            </div>
+            <button id="send" class="btn btn-primary" type="submit">Send</button>
+          </form>
+
+          <section id="proposal" class="card proposal" aria-labelledby="proposal-title" hidden>
+            <h3 id="proposal-title" tabindex="-1">Proposed changes</h3>
+            <p id="proposal-summary"></p>
+            <div id="proposal-files"></div>
+            <div class="actions">
+              <button id="approve" class="btn btn-primary" type="button">Approve</button>
+              <button id="discard" class="btn btn-secondary" type="button">Discard</button>
+            </div>
+            <div id="result" class="result" role="status" aria-live="polite" hidden></div>
+          </section>
+        </section>
+      </div>
+
+      <p class="small">Signed in as <strong id="console-email"></strong> <span id="console-role" class="tag"></span>
+        <button class="btn btn-quiet js-signout" type="button">Sign out</button></p>
+    </div>
+
+    <noscript><p class="status-line">This page needs JavaScript turned on.</p></noscript>
   </main>
 
+  <footer class="site-footer">
+    <div class="inner">
+      <nav aria-label="Footer">
+        <a href="/how-it-works.html">How it works</a>
+        <a href="/resources.html">Resources</a>
+        <a href="/">Café home</a>
+      </nav>
+      <span class="spacer"></span>
+      <p>Mori Matcha Studio, Parkland, FL. Cart days Wed 8 to 12, Sun 8 to 10.</p>
+    </div>
+  </footer>
   <script src="/js/vendor/supabase.js"></script>
   <script src="/js/supabase-config.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/diff.js"></script>
   <script src="/js/agents.js"></script>
+  <script src="/js/pwa.js"></script>
 </body>
 </html>

@@ -4,12 +4,18 @@
   "version": "0.1.0",
   "description": "Mori Matcha Social Studio PWA and Netlify Functions",
   "scripts": {
-    "test": "node --test \"tests/**/*.test.{js,mjs}\""
+    "test": "node --test \"tests/**/*.test.{js,mjs}\"",
+    "test:browser": "node tests/browser/run.mjs",
+    "build:agents": "node scripts/build-agents-manifest.mjs",
+    "check:agents": "node scripts/build-agents-manifest.mjs --check"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0"
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
   }
 }

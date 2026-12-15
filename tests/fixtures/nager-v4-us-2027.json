@@ -1,0 +1,11 @@
+[
+  { "date": "2027-01-01", "name": "New Year's Day", "countryCode": "US", "subdivisionCodes": [], "nationalHoliday": true, "holidayTypes": ["Public"] },
+  { "date": "2027-01-18", "name": "Martin Luther King, Jr. Day", "countryCode": "US", "subdivisionCodes": [], "nationalHoliday": true, "holidayTypes": ["Public"] },
+  { "date": "2027-02-12", "name": "Lincoln's Birthday", "countryCode": "US", "subdivisionCodes": ["US-CA", "US-CT", "US-IL"], "nationalHoliday": false, "holidayTypes": ["Observance"] },
+  { "date": "2027-02-15", "name": "Washington's Birthday", "countryCode": "US", "subdivisionCodes": [], "nationalHoliday": true, "holidayTypes": ["Public"] },
+  { "date": "2027-03-29", "name": "Florida Test Day (fixture)", "countryCode": "US", "subdivisionCodes": ["US-FL"], "nationalHoliday": false, "holidayTypes": ["Public"] },
+  { "date": "2027-04-16", "name": "Texas-only Day (fixture)", "countryCode": "US", "subdivisionCodes": ["US-TX"], "nationalHoliday": false, "holidayTypes": ["Public"] },
+  { "date": "2027-05-31", "name": "Memorial Day", "countryCode": "US", "subdivisionCodes": [], "nationalHoliday": true, "holidayTypes": ["Public"] },
+  { "date": "2027-07-04", "name": "Independence Day", "countryCode": "US", "subdivisionCodes": [], "nationalHoliday": true, "holidayTypes": ["Public"] },
+  { "date": "2027-12-25", "name": "Christmas Day", "countryCode": "US", "subdivisionCodes": [], "nationalHoliday": true, "holidayTypes": ["Public"] }
+]
