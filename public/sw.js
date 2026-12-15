@@ -6,7 +6,7 @@
 //   cross-origin (Supabase, Nager.Date). Those are private or live-only.
 // Bump VERSION when the shell list changes; old caches are deleted on activate.
 'use strict';
-var VERSION = 'mori-studio-v1';
+var VERSION = 'mori-studio-v2';
 var SHELL = [
   '/studio.html',
   '/calendar.html',
@@ -14,6 +14,9 @@ var SHELL = [
   '/resources.html',
   '/offline.html',
   '/css/studio.css',
+  '/css/cafe-theme.css',
+  '/js/cafe-fx.js',
+  '/img/doodles.svg',
   '/js/studio-core.js',
   '/js/holidays.js',
   '/js/studio.js',
@@ -27,6 +30,11 @@ var SHELL = [
   '/icons/apple-touch-icon.png',
   '/fonts/bagel-fat-one-latin-400-normal.woff2',
   '/fonts/fraunces-latin-400-italic.woff2',
+  '/fonts/fraunces-latin-300-normal.woff2',
+  '/fonts/fraunces-latin-600-normal.woff2',
+  '/fonts/caveat-brush-latin-400-normal.woff2',
+  '/fonts/courier-prime-latin-400-normal.woff2',
+  '/fonts/courier-prime-latin-700-normal.woff2',
 ];
 var NEVER = [/^\/api\//, /^\/\.netlify\//, /^\/agents\.html$/, /^\/login\.html$/, /^\/sw\.js$/];
 var PAGES = { '/studio.html': 1, '/calendar.html': 1, '/how-it-works.html': 1, '/resources.html': 1, '/offline.html': 1 };

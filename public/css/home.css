@@ -49,7 +49,7 @@ body {
 }
 
 /* Hero, like a poster */
-.hero { width: min(100%, 1100px); text-align: center; }
+.hero { width: min(100%, 1320px); text-align: center; }
 .hero-top {
   display: flex;
   justify-content: space-between;
@@ -59,6 +59,11 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
+.logo-wrap { display: flex; align-items: center; justify-content: center; gap: clamp(0.5rem, 2vw, 1.5rem); }
+.hero-doodle { flex: none; width: clamp(48px, 7vw, 84px); height: auto; }
+.hero-doodle-l { animation: twinkle 3.2s ease-in-out infinite; }
+.hero-doodle-r { animation: twinkle 3.2s ease-in-out 1.6s infinite; }
+@keyframes twinkle { 0%, 100% { transform: rotate(-6deg) scale(1); } 50% { transform: rotate(6deg) scale(1.08); } }
 .logo { margin: 0; line-height: 0.95; font-weight: 400; }
 .logo-mori {
   font-family: var(--chunky);
@@ -91,7 +96,9 @@ main { width: 100%; display: flex; flex-direction: column; align-items: center; 
 /* The scene keeps its 1200 x 720 shape so items placed with percentages stay put. */
 .scene {
   position: relative;
-  width: min(100%, 1100px, max(520px, calc((100svh - 19rem) * 1200 / 720)));
+  /* Big counter: fills most of the screen. On short laptop screens it is at
+     least 860px wide and the chips sit just below the fold. */
+  width: min(100%, 1320px, max(860px, calc((100svh - 9rem) * 1200 / 720)));
   aspect-ratio: 1200 / 720;
   border: 4px solid var(--ink);
   border-radius: 22px;
@@ -280,6 +287,52 @@ dialog[open] { animation: pop 220ms ease-out; }
   transform: rotate(-14deg);
   background: rgba(244, 163, 196, 0.2);
 }
+
+/* Menu: the receipt, longer. The list scrolls inside so the scalloped ends stay. */
+.menu { width: min(26rem, calc(100vw - 2rem)); padding: 0; }
+.menu-scroll {
+  max-height: calc(100vh - 3rem);
+  max-height: calc(100svh - 3rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.75rem 1.4rem 1.6rem;
+}
+.menu .r-shop::before, .menu .r-shop::after { content: "\2726"; margin: 0 0.4rem; font-size: 0.8em; color: var(--pink); -webkit-text-stroke: 1px var(--ink); }
+.m-head {
+  margin: 1rem 0 0.35rem;
+  font-family: var(--chunky);
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--osaka);
+}
+.m-head::before, .m-head::after { content: "\2726"; margin: 0 0.45rem; font-size: 0.75rem; vertical-align: 0.2em; }
+.m-list { list-style: none; margin: 0; padding: 0; text-align: left; }
+.m-list li { margin: 0 0 0.6rem; }
+.m-row { display: flex; align-items: baseline; gap: 0.4rem; margin: 0; font-weight: 700; }
+.m-name { flex: 0 1 auto; }
+.m-dots { flex: 1 1 1rem; min-width: 1rem; border-bottom: 2px dotted rgba(34, 29, 94, 0.45); transform: translateY(-0.3em); }
+.m-price { flex: none; font-family: var(--chunky); font-weight: 400; color: var(--osaka); }
+.m-desc { margin: 0.1rem 0 0; font-size: 0.8rem; opacity: 0.8; }
+.m-note { margin: 0.1rem 0 0; font-family: var(--hand); font-size: 1.05rem; color: #C4396F; }
+.m-add {
+  display: inline-block;
+  margin: 0.9rem 0 0;
+  padding: 0.2rem 0.75rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--kyoto);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transform: rotate(-1.5deg);
+}
+.m-foot { position: relative; }
+.menu .stamp { right: -0.6rem; bottom: 0.2rem; }
+.menu .close { top: 0.5rem; right: 0.5rem; background: var(--cream); border: 2.5px solid var(--ink); width: 40px; height: 40px; font-size: 1.6rem; }
+.menu .close:hover { background: var(--kyoto); }
 
 /* About: cobalt poster with big serif words */
 .about {
@@ -516,6 +569,14 @@ dialog[open] { animation: pop 220ms ease-out; }
   .ic { width: 44px; height: 44px; font-size: 1.2rem; }
   .desktop[open] { overflow: hidden; }
   .about-doodle { width: 70px; top: 6%; }
+}
+
+/* Short laptop screens: a smaller logo leaves more room for the big counter */
+@media (min-width: 761px) and (max-height: 820px) {
+  .page { padding-top: 0.6rem; }
+  .logo-mori { font-size: clamp(3.2rem, 8vw, 5rem); }
+  .logo-matcha { font-size: clamp(3rem, 7.4vw, 4.6rem); }
+  .note { margin: 0.1rem 0 0.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

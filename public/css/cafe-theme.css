@@ -1,0 +1,362 @@
+/* Café theme for the Studio pages. Loads after studio.css and restyles it to
+   match the café home page: cream paper, doodles, ink outlines, sticker cards
+   and hand-lettered labels. No inline styles (CSP is style-src 'self'). */
+
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Caveat Brush"; src: url("/fonts/caveat-brush-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("/fonts/courier-prime-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("/fonts/courier-prime-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --matcha: #8DB255;
+  --pink: #F4A3C4;
+  --berry: #C4396F;
+  --paper: #F4ECDF;
+  --cream: #FFFAF0;
+  --ink: #221D5E;
+  --white: #FFFAF0;
+  --mist: #FBF4E6;
+  --line: rgba(34, 29, 94, 0.28);
+  --radius: 20px;
+  --radius-sm: 14px;
+  --shadow: 5px 5px 0 var(--ink);
+  --chunky: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --hand: "Caveat Brush", "Comic Sans MS", cursive;
+  --type: "Courier Prime", "Courier New", ui-monospace, monospace;
+}
+
+body {
+  background: var(--paper) url("/img/doodles.svg") repeat;
+  background-size: 240px 240px;
+  color: var(--ink);
+}
+
+/* ---- Awning and header ---------------------------------------------------- */
+.topbar {
+  background: var(--cream);
+  border-bottom: 3px solid var(--ink);
+  padding-top: 1.1rem;
+}
+.topbar::before {
+  /* striped awning, like the cart */
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0; height: 12px;
+  background: repeating-linear-gradient(90deg, var(--kyoto) 0 24px, var(--cream) 24px 48px);
+  border-bottom: 3px solid var(--ink);
+}
+@media (min-width: 720px) {
+  .topbar { background: rgba(255, 250, 240, 0.94); }
+}
+.wordmark .w-mori {
+  font-size: 1.7rem;
+  -webkit-text-stroke: 1.5px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+.wordmark .w-matcha { font-size: 1.5rem; color: var(--matcha); }
+.wordmark .w-studio {
+  font-family: var(--hand); font-size: 1rem; font-weight: 400; letter-spacing: 0.02em; text-transform: none;
+  border: 2px solid var(--ink); transform: rotate(-4deg); box-shadow: 2px 2px 0 var(--ink);
+}
+
+.tabs a {
+  font-family: var(--hand); font-weight: 400; font-size: 1.2rem;
+  border: 2.5px solid transparent;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.tabs a:hover { background: var(--cream); border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px) rotate(-1deg); }
+.tabs a[aria-current="page"] { background: var(--kyoto); color: var(--ink); border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+
+@media (max-width: 719px) {
+  .topbar { background: var(--cream); }
+  .tabs { background: var(--cream); border-top: 3px solid var(--ink); }
+  .tabs a { font-size: 0.95rem; border: 0; }
+  .tabs a:hover { box-shadow: none; transform: none; border: 0; }
+  .tabs a[aria-current="page"] { background: transparent; box-shadow: none; color: var(--osaka); }
+}
+
+/* ---- Page heads ------------------------------------------------------------- */
+.page-head { position: relative; }
+.eyebrow {
+  display: inline-block;
+  font-family: var(--hand); font-weight: 400; font-size: 1.35rem;
+  letter-spacing: 0; text-transform: lowercase;
+  color: var(--berry); transform: rotate(-2deg);
+}
+h1 {
+  font-family: var(--chunky); font-weight: 400; letter-spacing: 0.005em;
+  font-size: clamp(2.1rem, 6.5vw, 3.4rem); line-height: 1.05;
+  color: var(--osaka);
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--ink);
+}
+h2 { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; }
+h2::after {
+  content: ""; display: block; width: 4.5rem; height: 8px; margin-top: 0.2rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 8'%3E%3Cpath d='M2 5 Q 11 1 20 5 T 38 5 T 56 5 T 70 4' fill='none' stroke='%238DB255' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
+}
+h3 { font-family: var(--serif); font-weight: 600; }
+.lede { font-family: var(--serif); font-weight: 300; font-size: 1.15rem; }
+.prose p, .prose li { font-family: var(--serif); font-weight: 300; }
+.prose .eyebrow { font-family: var(--hand); font-weight: 400; font-size: 1.35rem; }
+
+.pill {
+  background: var(--cream); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--type); font-weight: 700; font-size: 0.8rem;
+}
+.pill-dot { background: var(--matcha); border: 1.5px solid var(--ink); width: 10px; height: 10px; }
+
+/* ---- Sticker shelf (doodle links, built by cafe-fx.js) ---------------------- */
+.shelf {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 1.1rem;
+  margin: 1.1rem 0 0.25rem;
+}
+.sticker {
+  position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  min-width: 64px; padding: 0; border: 0; background: none; color: var(--ink);
+  text-decoration: none; cursor: pointer;
+  font-family: var(--hand); font-size: 1.05rem; line-height: 1;
+  transition: transform 180ms ease;
+}
+.sticker svg {
+  width: 58px; height: 58px; overflow: visible;
+  filter:
+    drop-shadow(2.5px 0 0 var(--cream)) drop-shadow(-2.5px 0 0 var(--cream))
+    drop-shadow(0 2.5px 0 var(--cream)) drop-shadow(0 -2.5px 0 var(--cream))
+    drop-shadow(2px 3px 0 rgba(34, 29, 94, 0.25));
+}
+.sticker:nth-child(odd) { transform: rotate(-4deg); }
+.sticker:nth-child(even) { transform: rotate(3deg); }
+.sticker:hover, .sticker:focus-visible { transform: translateY(-6px) rotate(-2deg) scale(1.06); }
+.sticker[aria-current="page"] .st-label { background: var(--kyoto); }
+.st-label { padding: 0.05rem 0.45rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); }
+.sticker:focus-visible { outline: 3px dashed var(--osaka); outline-offset: 6px; border-radius: 12px; }
+
+/* Floating doodles in the page head corner */
+.head-doodles { position: absolute; right: 0; top: -0.25rem; width: 140px; height: 110px; pointer-events: none; }
+.head-doodles svg { width: 100%; height: 100%; }
+@media (max-width: 719px) { .head-doodles { width: 92px; height: 72px; top: 0; } }
+
+/* ---- Cards become stickers on a corkboard ---------------------------------- */
+.card {
+  position: relative;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+#days > .card:nth-child(3n+1) { transform: rotate(-0.8deg); }
+#days > .card:nth-child(3n+2) { transform: rotate(0.6deg); }
+#days > .card:nth-child(3n) { transform: rotate(-0.3deg); }
+#days > .card:hover { transform: translate(-3px, -4px) rotate(0); box-shadow: 9px 9px 0 var(--ink); }
+#days > .card::before {
+  /* washi tape */
+  content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 22px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(244, 163, 196, 0.8); border: 1.5px solid rgba(34, 29, 94, 0.35);
+}
+#days > .card:nth-child(3n+2)::before { background: rgba(188, 229, 108, 0.85); transform: translateX(-50%) rotate(2deg); }
+#days > .card:nth-child(3n)::before { background: rgba(101, 184, 234, 0.7); transform: translateX(-50%) rotate(-1deg); }
+
+.day-date { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; }
+.day-hours { font-family: var(--type); font-size: 0.85rem; }
+
+/* Score: a rubber stamp */
+.score {
+  position: relative;
+  border: 3px solid var(--ink); background: var(--cream); color: var(--ink);
+  transform: rotate(-8deg);
+  box-shadow: inset 0 0 0 4px var(--cream), inset 0 0 0 6px var(--ink);
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+.score:hover { transform: rotate(4deg) scale(1.06); }
+.score.is-stamped { animation: stamp 380ms ease-out; }
+@keyframes stamp { 0% { transform: rotate(-8deg) scale(1.35); } 60% { transform: rotate(-10deg) scale(0.92); } 100% { transform: rotate(-8deg) scale(1); } }
+.score-num { font-family: var(--chunky); font-weight: 400; font-size: 1.75rem; }
+.score-of { font-family: var(--type); font-weight: 700; }
+.score.is-good { background: var(--kyoto); border-color: var(--ink); box-shadow: inset 0 0 0 4px var(--kyoto), inset 0 0 0 6px var(--ink); }
+.score.is-big { background: var(--osaka); border-color: var(--ink); color: var(--cream); box-shadow: inset 0 0 0 4px var(--osaka), inset 0 0 0 6px var(--cream); }
+.score.is-slow { background: var(--ink); border-color: var(--ink); color: var(--cream); box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 6px var(--cream); }
+
+.label, .tag {
+  border: 2px solid var(--ink); font-family: var(--hand); font-weight: 400; font-size: 1rem;
+  background: var(--cream);
+}
+.label.is-good, .tag { background: var(--kyoto); }
+.label.is-big, .tag-osaka { background: var(--osaka); color: var(--cream); }
+.label.is-slow { background: var(--ink); color: var(--cream); }
+.tag-line { background: var(--cream); }
+.estimate { font-family: var(--type); }
+
+.reasons { border-top: 2px dashed var(--line); }
+.reasons li { border-bottom: 2px dashed var(--line); }
+.reasons .pts { font-family: var(--type); }
+
+/* Post idea: a little receipt */
+.angle {
+  position: relative;
+  background: #FFFFFF; border: 2px dashed rgba(34, 29, 94, 0.45); border-radius: 6px;
+  font-family: var(--type); font-size: 0.88rem;
+}
+.angle strong { font-family: var(--hand); font-weight: 400; font-size: 1.15rem; color: var(--berry); }
+
+/* Holiday list */
+.list li { border-bottom: 2px dashed var(--line); }
+.list li strong, .list li b { font-family: var(--serif); }
+
+/* ---- Buttons --------------------------------------------------------------- */
+.btn {
+  border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--hand); font-weight: 400; font-size: 1.2rem;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.btn:hover:not(:disabled) { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-primary { background: var(--osaka); color: var(--cream); }
+.btn-primary:hover:not(:disabled) { background: var(--osaka); }
+.btn-secondary { background: var(--cream); }
+.btn-secondary:hover:not(:disabled) { background: var(--kyoto); }
+.btn-quiet { border-color: transparent; box-shadow: none; }
+.btn-quiet:hover:not(:disabled) { box-shadow: none; text-decoration: underline; }
+
+.install { background: var(--osaka); color: var(--cream); border: 3px solid var(--ink); box-shadow: var(--shadow); }
+.install p { font-family: var(--serif); }
+.install .btn-primary { background: var(--kyoto); color: var(--ink); }
+.install .btn-quiet { color: var(--cream); }
+
+/* ---- Calendar -------------------------------------------------------------- */
+select, .composer textarea {
+  background: var(--cream); border: 2.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+}
+.filters label { font-family: var(--hand); font-weight: 400; font-size: 1.1rem; }
+.cal-day {
+  background: var(--cream); border: 2px solid var(--ink); border-radius: var(--radius-sm);
+  box-shadow: 3px 3px 0 rgba(34, 29, 94, 0.35);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.cal-day:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.cal-day.is-cart { border-width: 3px; border-color: var(--ink); background: #F2F9E1; box-shadow: 4px 4px 0 var(--ink); }
+.cal-day.is-today { box-shadow: 0 0 0 4px var(--pink), 4px 4px 0 6px var(--ink); }
+.cal-date { font-family: var(--serif); font-weight: 600; }
+.cal-anchor { font-family: var(--hand); font-weight: 400; font-size: 1rem; }
+.cal-anchor.cart { color: var(--osaka); }
+.post { background: #FFFFFF; border: 1.5px dashed rgba(34, 29, 94, 0.45); border-radius: 6px; font-family: var(--type); font-size: 0.8rem; }
+.week h2 { font-size: 1.25rem; }
+
+/* ---- Prose pages ------------------------------------------------------------- */
+.steps li { background: var(--cream); border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.steps li::before {
+  font-family: var(--chunky); font-weight: 400; font-size: 1rem;
+  border: 2px solid var(--ink); transform: rotate(-8deg);
+}
+.steps li:nth-child(3n+2)::before { background: var(--kyoto); color: var(--ink); }
+.steps li:nth-child(3n)::before { background: var(--pink); color: var(--ink); }
+.diagram { border: 3px solid var(--ink); box-shadow: var(--shadow); border-radius: var(--radius-sm); }
+.links li { border-bottom: 2px dashed var(--line); }
+.links a { font-family: var(--serif); }
+
+/* ---- Footer: the green cart counter ---------------------------------------- */
+.site-footer {
+  position: relative;
+  margin-top: 2rem;
+  background: var(--matcha);
+  border-top: 4px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--type);
+}
+.site-footer::before {
+  content: "mori matcha";
+  display: block; text-align: center; margin: 0.25rem 0 0.5rem;
+  font-family: var(--chunky); font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1;
+  color: var(--cream); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill;
+}
+.site-footer a { color: var(--ink); font-family: var(--hand); font-weight: 400; font-size: 1.2rem; }
+.site-footer a:hover { background: var(--kyoto); border-radius: 999px; }
+
+/* ---- Agent Console ------------------------------------------------------------- */
+.agent-btn {
+  background: var(--cream); border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.agent-btn:hover { background: var(--cream); transform: translate(-2px, -2px) rotate(-0.5deg); box-shadow: 5px 5px 0 var(--ink); }
+.agent-btn[aria-pressed="true"] { border: 3px solid var(--ink); background: var(--kyoto); }
+.agent-btn .who { font-family: var(--serif); font-weight: 600; }
+.avatar { font-family: var(--chunky); font-weight: 400; border: 2.5px solid var(--ink); }
+.agent-list li:nth-child(5n+1) .avatar { background: var(--osaka); color: var(--cream); }
+.agent-list li:nth-child(5n+2) .avatar { background: var(--kyoto); color: var(--ink); }
+.agent-list li:nth-child(5n+3) .avatar { background: var(--pink); color: var(--ink); }
+.agent-list li:nth-child(5n+4) .avatar { background: var(--tokyo); color: var(--ink); }
+.agent-list li:nth-child(5n) .avatar { background: var(--ink); color: var(--cream); }
+.model { border: 1.5px solid var(--ink); font-family: var(--type); }
+.msg { border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 rgba(34, 29, 94, 0.3); }
+.msg-user { background: var(--osaka); color: var(--cream); }
+.msg-agent { background: var(--cream); border: 2.5px solid var(--ink); }
+.file { border: 2px solid var(--ink); }
+.file-head { background: var(--mist); }
+.proposal { border: 3px solid var(--osaka); }
+.result { border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+
+/* ---- Pup mascot and sparkles (cafe-fx.js) ----------------------------------- */
+.pup {
+  position: fixed; right: 14px; bottom: 14px; z-index: 25;
+  width: 76px; height: 76px; padding: 0; border: 0; background: none; cursor: pointer;
+  filter:
+    drop-shadow(2.5px 0 0 var(--cream)) drop-shadow(-2.5px 0 0 var(--cream))
+    drop-shadow(0 2.5px 0 var(--cream)) drop-shadow(0 -2.5px 0 var(--cream))
+    drop-shadow(3px 4px 0 rgba(34, 29, 94, 0.3));
+  transition: transform 180ms ease;
+}
+.pup svg { width: 100%; height: 100%; display: block; }
+.pup:hover, .pup:focus-visible { transform: translateY(-6px) rotate(-6deg); }
+.pup:focus-visible { outline: 3px dashed var(--osaka); outline-offset: 4px; border-radius: 50%; }
+.pup.is-wiggle { animation: wiggle 500ms ease; }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(10deg); } }
+.pup-bubble {
+  position: fixed; right: 20px; bottom: 100px; z-index: 25;
+  max-width: min(17rem, calc(100vw - 40px)); margin: 0;
+  padding: 0.6rem 0.9rem; border: 3px solid var(--ink); border-radius: 18px 18px 4px 18px;
+  background: var(--cream); box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--hand); font-size: 1.15rem; line-height: 1.2;
+  animation: pop 200ms ease-out;
+}
+@keyframes pop { from { opacity: 0; transform: scale(0.9) translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 719px) {
+  .pup { bottom: calc(var(--tabbar) + env(safe-area-inset-bottom, 0px) + 10px); width: 60px; height: 60px; }
+  .pup-bubble { bottom: calc(var(--tabbar) + env(safe-area-inset-bottom, 0px) + 78px); }
+  .site-footer { padding-bottom: 5rem; }
+}
+
+.sparkle {
+  position: fixed; z-index: 60; width: 16px; height: 16px; pointer-events: none;
+  animation: fly 650ms ease-out forwards;
+}
+.sparkle svg { width: 100%; height: 100%; display: block; }
+.sparkle.d0 { --dx: -34px; --dy: -38px; } .sparkle.d1 { --dx: 36px; --dy: -34px; }
+.sparkle.d2 { --dx: -42px; --dy: 10px; }  .sparkle.d3 { --dx: 44px; --dy: 12px; }
+.sparkle.d4 { --dx: 0; --dy: -48px; }     .sparkle.d5 { --dx: 6px; --dy: 40px; }
+@keyframes fly {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0); }
+  to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(90deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker, .sticker:nth-child(odd), .sticker:nth-child(even), #days > .card, .score { transform: none !important; }
+  .sparkle { display: none; }
+}
+
+/* ---- Fixes after the first look -------------------------------------------- */
+.post { font-family: var(--serif); font-weight: 300; font-size: 0.85rem; line-height: 1.35; }
+.post .tag, .post-meta .tag, .cal-day .tag {
+  font-size: 0.82rem; padding: 0 0.4rem; border-width: 1.5px; line-height: 1.35;
+}
+@media (max-width: 719px) {
+  .head-doodles { display: none; }
+  .shelf { flex-wrap: nowrap; overflow-x: auto; padding: 0.5rem 0.25rem 0.6rem; margin-left: -0.25rem; scrollbar-width: none; }
+  .shelf::-webkit-scrollbar { display: none; }
+  .sticker svg { width: 50px; height: 50px; }
+}

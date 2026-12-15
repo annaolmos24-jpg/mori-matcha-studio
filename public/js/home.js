@@ -1,14 +1,8 @@
-// Home page: the café counter. Opens the laptop desktop, the receipt and About,
-// and fills in the receipt. Edit RECEIPT to change what the cup says.
+// Home page: the café counter. Opens the laptop desktop, the menu (a receipt)
+// and About. The drinks and prices live in index.html, in #receipt-dialog.
 // Words follow the mori-brand-voice skill.
 (function () {
   'use strict';
-
-  var RECEIPT = {
-    drinking: 'iced matcha latte, oat milk',
-    working: 'the cart, new Instagram posts and this very site',
-    listening: 'something chill on the cart speaker'
-  };
 
   // Cart days: Wednesday 8 to 12, Sunday 8 to 10.
   var CART_DAYS = [
@@ -49,10 +43,7 @@
     // Same order number all day, a new one tomorrow. Just for fun.
     var seed = now.getFullYear() * 372 + now.getMonth() * 31 + now.getDate();
     setText('r-order', '#' + String(1000 + (seed * 7919) % 9000));
-    setText('r-drinking', RECEIPT.drinking);
-    setText('r-working', RECEIPT.working);
     setText('r-next', nextCartDay(now));
-    setText('r-listening', RECEIPT.listening);
   }
 
   var clockTimer = null;

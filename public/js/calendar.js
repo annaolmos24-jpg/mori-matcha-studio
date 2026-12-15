@@ -73,7 +73,7 @@
       sec.appendChild(grid);
       root.appendChild(sec);
     });
-    $('data-status').textContent = shown + (shown === 1 ? ' post' : ' posts') + ' in view. Cart days have a blue outline.';
+    $('data-status').textContent = shown + (shown === 1 ? ' post' : ' posts') + ' in view. Cart days are the green squares.';
   }
 
   ['f-pillar', 'f-status', 'f-weeks'].forEach(function (id) { $(id).addEventListener('change', render); });
