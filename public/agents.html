@@ -31,6 +31,13 @@
       <p id="status" class="status-line" role="status" aria-live="polite" aria-atomic="true">Checking your access...</p>
     </div>
 
+    <!-- Signed out: guest demo. Team is real, replies are samples, nothing is saved. -->
+    <section id="guest-note" class="card guest-note" aria-labelledby="guest-title" hidden>
+      <h2 id="guest-title">Guest demo</h2>
+      <p>You're viewing the Agent Console as a guest. The 17 agents and their profiles are the real team. Chat replies here are samples written for the demo, and Approve doesn't save anything, so feel free to try it.</p>
+      <p class="small">Studio owner? <a href="/login.html?next=agents.html">Sign in</a> to work with the live team.</p>
+    </section>
+
     <!-- Signed in, but not a super_admin -->
     <section id="no-access" class="card gate" aria-labelledby="no-access-title" hidden>
       <h2 id="no-access-title" tabindex="-1">You don't have access</h2>
@@ -83,7 +90,7 @@
         </section>
       </div>
 
-      <p class="small">Signed in as <strong id="console-email"></strong> <span id="console-role" class="tag"></span>
+      <p id="console-who" class="small">Signed in as <strong id="console-email"></strong> <span id="console-role" class="tag"></span>
         <button class="btn btn-quiet js-signout" type="button">Sign out</button></p>
     </div>
 

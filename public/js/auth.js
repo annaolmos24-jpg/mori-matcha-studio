@@ -193,11 +193,15 @@
   //   { status: 'error', user }           (could not read the role; fails closed)
   // UX only. The page must still not call /api unless status is 'ok', and the
   // server re-checks every call.
-  function requireSuperAdmin(thisPage) {
+  // opts.redirect === false: report 'signed-out' instead of going to login
+  // (the Agents page shows a guest demo then).
+  function requireSuperAdmin(thisPage, opts) {
     if (!client) return Promise.resolve({ status: 'not-configured' });
     return getUser().then(function (user) {
       if (!user) {
-        window.location.replace('login.html?next=' + encodeURIComponent(safeNext(thisPage)));
+        if (!(opts && opts.redirect === false)) {
+          window.location.replace('login.html?next=' + encodeURIComponent(safeNext(thisPage)));
+        }
         return { status: 'signed-out' };
       }
       return getRole(user.id).then(function (role) {

@@ -360,3 +360,9 @@ select, .composer textarea {
   .shelf::-webkit-scrollbar { display: none; }
   .sticker svg { width: 50px; height: 50px; }
 }
+
+/* Guest demo note on the Agents page */
+.guest-note { background: var(--kyoto); margin-bottom: 1.25rem; transform: rotate(-0.4deg); }
+.guest-note h2::after { display: none; }
+.guest-note h2 { font-family: var(--hand); font-weight: 400; font-size: 1.6rem; margin: 0 0 0.25rem; }
+.guest-note p { margin: 0.25rem 0; }

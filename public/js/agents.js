@@ -1,6 +1,8 @@
 // Agent Console (agents.html). super_admin gate first (UX only; every /api
-// function re-checks on the server). Rule: no /api calls unless the gate
-// says status === 'ok'. All agent text goes in with textContent.
+// function re-checks on the server). Rule: no private /api calls unless the
+// gate says status === 'ok'. Signed out: a guest demo that only reads
+// /api/agents-public and answers with sample text, never chat or approve.
+// All agent text goes in with textContent.
 (function () {
   'use strict';
 
@@ -77,6 +79,35 @@
   var histories = {};
   var pending = null; // { agent, summary, files: [...] }
   var busy = false;
+  var guest = false; // signed out: guest demo, never calls chat or approve
+
+  // ---- Guest demo replies (no API, no AI): one sample per agent ------------
+  var SAMPLES = {
+    'orchestrator': 'Here is how I would run that. Wave 1: Cami checks the calendar and Juno drafts the caption, in parallel. Wave 2: Sable designs the post. Wave 3: Isla reviews voice and visuals before it reaches Oriana. I would also save a short plan note for the team.',
+    'content-coordinator': 'I would line this up with the next cart days (Wednesday 8 to 12, Sunday 8 to 10) and any farmers market dates, then mark it as drafted on the calendar so the team knows what is next.',
+    'copywriter': 'Sample caption: Your Sunday reset is waiting at the cart. Iced matcha, oat milk, sunshine. See you 8 to 10 in Parkland. I would also give you two shorter versions for stories.',
+    'brand-strategist': 'Brand check: keep it warm and simple, lead with the drink, and use the Mori green and cobalt. No exclamation overload. I would approve this direction with one tweak to the opening line.',
+    'creator-influencer': 'Reel idea: a 7 second pour shot of the matcha over star ice, then the cup on the counter. Hook on screen: Parkland, your matcha cart is open. I would add the shot list to the content folder.',
+    'graphic-designer': 'Layout idea: cream background, the cup centered, the logo top left, and the cart hours in a green pill at the bottom. Sized 1080 by 1350 for the feed, ready to build in Canva.',
+    'community-manager': 'Sample reply: Thank you so much! We are at the cart Wednesday 8 to 12 and Sunday 8 to 10. Come say hi. I would also add this question to the FAQ.',
+    'analytics-manager': 'Once sales data is connected, I would compare cart days with and without a reminder story the morning of, and report which posts brought the most visits.',
+    'influencer-partnerships': 'I would start with three South Florida micro creators who post about local cafes, draft a friendly pitch for each, and track replies in the partnerships sheet.',
+  };
+  function demoReply(agent, text) {
+    var body = SAMPLES[agent.name] || ('As the ' + agent.name.replace(/-/g, ' ') + ', I would take this on using my skills (' + (agent.skills.join(', ') || 'general') + ') and the notes in my knowledge folder, then hand the result to Maya for review.');
+    return 'Demo reply: ' + body;
+  }
+  function demoProposal(agent, text) {
+    var path = 'knowledge/' + agent.name + '/notes/guest-demo-request.md';
+    var content = '# Request from the guest demo\n\n' +
+      '- Agent: ' + agent.displayName + ' (' + agent.name + ')\n' +
+      '- Request: ' + text.replace(/\s+/g, ' ').slice(0, 300) + '\n' +
+      '- Status: drafted, waiting for Oriana\'s approval\n';
+    return {
+      summary: 'Save the request as a note for ' + agent.displayName + '.',
+      proposal: { files: [{ path: path, allowed: true, isNew: true, oldContent: '', newContent: content, reason: 'Sample change for the demo. Agents can only edit content and notes.' }] },
+    };
+  }
 
   function initials(name) { return (name || '?').slice(0, 1).toUpperCase(); }
 
@@ -235,6 +266,14 @@
 
   $('approve').addEventListener('click', function () {
     if (!pending || busy || !pending.files.length) return;
+    if (guest) {
+      $('approve').disabled = true;
+      $('approve').textContent = 'Approved (demo)';
+      $('discard').disabled = true;
+      showResult('Demo only, nothing was saved. In the live Studio, Approve commits this change to GitHub and the site redeploys in a minute or two.', false);
+      pending = null;
+      return;
+    }
     var n = pending.files.length;
     if (n > 3 && !window.confirm('Commit ' + n + ' files to main? The site redeploys after.')) return;
     busy = true;
@@ -296,6 +335,18 @@
     prompt.value = '';
     $('counter').textContent = '0 / ' + MAX_CHARS;
     setStatus(agent.displayName + ' is thinking...');
+    if (guest) {
+      setTimeout(function () {
+        busy = false;
+        $('send').disabled = false;
+        setStatus('');
+        if (current !== agent) return;
+        var data = demoProposal(agent, text);
+        addMessage({ role: 'assistant', content: demoReply(agent, text) + '\n\n(Proposed changes to: ' + data.proposal.files[0].path + ')' });
+        showProposal(agent.name, data);
+      }, 700);
+      return;
+    }
     var history = histories[agent.name].filter(function (m) { return !m.error; }).map(function (m) { return { role: m.role, content: m.content }; });
     api('/api/agent-chat', { method: 'POST', body: { agent: agent.name, messages: history } }).then(function (data) {
       busy = false;
@@ -319,13 +370,32 @@
   });
 
   // ---- Gate ----------------------------------------------------------------------
-  auth.requireSuperAdmin('agents.html').then(function (gate) {
+  function sortTeam(list) {
+    // Maya (orchestrator) first: she is the team's entry point.
+    return (list || []).slice().sort(function (a, b) {
+      return (b.name === 'orchestrator') - (a.name === 'orchestrator') || a.displayName.localeCompare(b.displayName);
+    });
+  }
+
+  function startGuest() {
+    guest = true;
+    $('guest-note').hidden = false;
+    $('console-who').hidden = true;
+    $('console').hidden = false;
+    setStatus('Loading the team...');
+    fetch('/api/agents-public', { headers: { Accept: 'application/json' }, credentials: 'omit' })
+      .then(function (res) { if (!res.ok) throw new Error('Request failed (' + res.status + ')'); return res.json(); })
+      .then(function (data) { agents = sortTeam(data.agents); renderAgents(); setStatus(''); },
+        function (err) { setStatus("Couldn't load the team: " + err.message, true); });
+  }
+
+  auth.requireSuperAdmin('agents.html', { redirect: false }).then(function (gate) {
     if (gate.status === 'not-configured') {
       setStatus("Sign-in isn't set up yet. See docs/supabase-auth-setup.md.", true);
       return;
     }
     if (gate.status === 'signed-out') {
-      setStatus('Taking you to sign in...');
+      startGuest();
       return;
     }
     if (gate.status === 'error') {
@@ -345,10 +415,7 @@
     setStatus('Loading the team...');
     $('console').hidden = false;
     api('/api/agents').then(function (data) {
-      // Maya (orchestrator) first: she is the team's entry point.
-      agents = (data.agents || []).slice().sort(function (a, b) {
-        return (b.name === 'orchestrator') - (a.name === 'orchestrator') || a.displayName.localeCompare(b.displayName);
-      });
+      agents = sortTeam(data.agents);
       renderAgents();
       setStatus('');
     }, function (err) {

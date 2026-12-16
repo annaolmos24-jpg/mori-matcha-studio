@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { createHandler as chat } from '../../netlify/functions/agent-chat.mjs';
 import { createHandler as approve } from '../../netlify/functions/approve.mjs';
 import { createHandler as agents } from '../../netlify/functions/agents.mjs';
+import { createHandler as agentsPublic } from '../../netlify/functions/agents-public.mjs';
 
 const PUBLIC = new URL('../../public/', import.meta.url).pathname;
 export const ADMIN_TOKEN = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiJ9.admin-sig';
@@ -103,6 +104,7 @@ const routes = {
   '/api/agent-chat': chat({ env, fetch: fakeUpstream, guard }),
   '/api/approve': approve({ env, fetch: fakeUpstream, guard }),
   '/api/agents': agents({ guard }),
+  '/api/agents-public': agentsPublic(),
 };
 
 export async function start(port = 0) {

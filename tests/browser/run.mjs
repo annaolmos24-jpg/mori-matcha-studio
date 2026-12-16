@@ -234,13 +234,35 @@ await check('Offline: service worker serves This Week and the calendar, others f
   await ctx.close();
 });
 
-await check('Agents gate: signed out goes to login, no /api calls', async () => {
+await check('Agents guest demo: signed out sees the real team, sample chat, Approve saves nothing', async () => {
   const ctx = await newContext();
   const page = await ctx.newPage();
   const w = watch(page);
   await page.goto(`${BASE}/agents.html`);
-  await page.waitForURL('**/login.html?next=agents.html');
-  assert(w.api.length === 0, `api calls: ${w.api}`);
+  await page.waitForSelector('#guest-note:not([hidden])');
+  await page.waitForSelector('.agent-btn');
+  assert(page.url().endsWith('/agents.html'), `stayed on agents.html, got ${page.url()}`);
+  assert((await page.$$('.agent-btn')).length === 17, 'all 17 agents');
+  assert(await page.isHidden('#console-who'), 'no signed-in line');
+  await page.click('.agent-btn[data-agent="copywriter"]');
+  await page.fill('#prompt', 'Write a caption for Sunday');
+  await page.click('#send');
+  await page.waitForSelector('#proposal:not([hidden])');
+  assert((await page.textContent('#chat')).includes('Demo reply:'), 'sample reply');
+  await page.click('#approve');
+  await page.waitForSelector('#result:not([hidden])');
+  assert(/nothing was saved/.test(await page.textContent('#result')), 'demo result');
+  const s = await (await page.request.get(`${BASE}/__test/state`)).json();
+  assert(s.commits.length === 0, 'no commits');
+  const hits = w.api.map((u) => new URL(u).pathname);
+  assert(hits.length === 1 && hits[0] === '/api/agents-public', `only the public list is called: ${hits}`);
+  for (const path of ['/api/agents', '/api/agent-chat', '/api/approve']) {
+    const status = await page.evaluate(async (p) => (await fetch(p, { method: p === '/api/agents' ? 'GET' : 'POST', body: p === '/api/agents' ? undefined : '{}' })).status, path);
+    assert(status === 401, `${path} still needs sign-in, got ${status}`);
+  }
+  await axe(page, 'agents guest demo');
+  await noHorizontalScroll(page);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/agents-guest-phone.png`, fullPage: true });
   await ctx.close();
 });
 
